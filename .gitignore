@@ -1,0 +1,25 @@
+# Obsidian
+.obsidian/
+
+# Android / Gradle
+.gradle/
+.kotlin/
+build/
+local.properties
+keystore.properties
+*.keystore
+*.jks
+.idea/
+*.iml
+captures/
+*.apk
+*.aab
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local secrets
+.env
+scrapper/.env
+scrapper/logs/*
