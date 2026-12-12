@@ -1,0 +1,40 @@
+{
+  "channels": [
+    "https://www.youtube.com/@dramasimulator/shorts",
+    "https://www.youtube.com/@Nauranuraini-0/shorts",
+    "https://www.youtube.com/@Caniawidyanataaa/shorts",
+    "https://www.youtube.com/@Granger67-v2f/shorts",
+    "https://www.youtube.com/@Bubble_tea-q7x/shorts",
+    "https://www.youtube.com/@LadyviaLinn/shorts",
+    "https://www.youtube.com/@ila_dear/shorts",
+    "https://www.youtube.com/@cloudblue12/shorts",
+    "https://www.youtube.com/@Kirigaykzuto/shorts",
+    "https://www.youtube.com/@Seraoffcx/shorts",
+    "https://www.youtube.com/@CB_catblue/shorts",
+    "https://www.youtube.com/@ItsZura/shorts",
+    "https://www.youtube.com/@ItsArrin/shorts",
+    "https://www.youtube.com/@itsnelfa/shorts",
+    "https://www.youtube.com/@Lyaa_cs/shorts",
+    "https://www.youtube.com/@NusantaraXtreme/shorts",
+    "https://www.youtube.com/@aeppudin-q4v/shorts",
+    "https://www.youtube.com/@Bukanvando01/shorts",
+    "https://www.youtube.com/@Minaa77z/shorts",
+    "https://www.youtube.com/@Its.sumach/shorts",
+    "https://www.youtube.com/@laststory_klips/shorts",
+    "https://www.youtube.com/@ecayaofficial/shorts",
+    "https://www.youtube.com/@macca-b3x/shorts",
+    "https://www.youtube.com/@rohmahch/shorts"
+  ],
+  "max_videos_per_channel": 250,
+  "min_videos_per_gallery": 5,
+  "max_categories": 30,
+  "api": {
+    "base_url": "http://127.0.0.1:31415/v1",
+    "endpoint": "",
+    "model": "",
+    "api_key": "${FREELLM_API_KEY}",
+    "timeout_seconds": 60,
+    "retries": 3,
+    "batch_size": 20
+  }
+}
