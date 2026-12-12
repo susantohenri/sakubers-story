@@ -10,8 +10,6 @@ Buat sebuah pipeline Python universal untuk mengumpulkan YouTube Shorts dari cha
 
 - Simpan hasil akhir ke `data.json` yang sudah ada di root project dan timpa file tersebut saat build berhasil; penimpaan ini memang diizinkan.
     
-- Jangan mengubah source code Android app, UI, player, atau mekanisme pemuatan JSON.
-    
 - Jangan mengubah struktur JSON yang sudah digunakan aplikasi.
     
 - Gunakan `yt-dlp` yang sudah tersedia.
