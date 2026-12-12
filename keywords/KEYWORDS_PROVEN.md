@@ -1,0 +1,143 @@
+# Proven Keywords (from Play Store Suggestions)
+
+Total unique keywords found: 137
+
+## List:
+
+- aplikasi buat drama sakura
+- aplikasi drama sakura
+- aplikasi edit drama sakura
+- drama anak sekolah
+- drama sakura
+- drama sakura school simulator
+- drama sekolah
+- game sakura drama
+- sakura
+- sakura 2018
+- sakura adik
+- sakura ai
+- sakura anak-anak
+- sakura anime
+- sakura asli
+- sakura bahasa indonesia
+- sakura baru
+- sakura baru cina baju baru
+- sakura beneran
+- sakura biasa
+- sakura china update terbaru 2026
+- sakura cina
+- sakura cina 2026
+- sakura cina yang baru
+- sakura cina yang bisa mabar
+- sakura dan sakura
+- sakura dan taiga
+- sakura di simulator
+- sakura dukcapil klaten
+- sakura dulu
+- sakura edit
+- sakura eek
+- sakura ekskul
+- sakura elek
+- sakura ff
+- sakura ff developers
+- sakura foto
+- sakura full
+- sakura fun school simulator
+- sakura game sakura
+- sakura game sakura game sakura
+- sakura gem
+- sakura girl life
+- sakura girl school simulator
+- sakura hamil
+- sakura hantu
+- sakura hantu simulator
+- sakura high school
+- sakura horor
+- sakura ichal korg
+- sakura id
+- sakura indonesia
+- sakura indonesia simulator
+- sakura islam
+- sakura jaman dulu
+- sakura jelek
+- sakura jepang
+- sakura jepang terbaru
+- sakura jepang terbaru 2026
+- sakura kecil
+- sakura korea
+- sakura kue
+- sakura kursi simulator
+- sakura kw
+- sakura lama
+- sakura lama 2017
+- sakura lama 2018
+- sakura lama 2025
+- sakura live
+- sakura mabar
+- sakura miniatur
+- sakura mobile bang bang
+- sakura motor
+- sakura naruto
+- sakura nggak pakai paket
+- sakura ninja
+- sakura normal
+- sakura novel
+- sakura oath
+- sakura offline
+- sakura offline bahasa indonesia
+- sakura offline simulator
+- sakura online 2
+- sakura palsu
+- sakura parkour
+- sakura pembunuh
+- sakura permainan
+- sakura permainan sakura
+- sakura q
+- sakura queen
+- sakura quest simulator
+- sakura quotes
+- sakura rintangan
+- sakura roblox
+- sakura robot
+- sakura rumah
+- sakura rumah baru
+- sakura school drama
+- sakura school simulator
+- sakura school simulator biasa
+- sakura school simulator indonesia
+- sakura school simulator update 2026
+- sakura simulator
+- sakura simulator indonesia
+- sakura taiga
+- sakura terbaru
+- sakura terbaru 2026
+- sakura terbaru di 2026
+- sakura tower
+- sakura untuk anak-anak
+- sakura update
+- sakura update terbaru
+- sakura update terbaru 2026
+- sakura update terbaru 2026 china
+- sakura versi baru
+- sakura versi china
+- sakura versi jepang
+- sakura versi lama
+- sakura viral
+- sakura wallpaper
+- sakura wallpaper cute
+- sakura wallpaper school 4k
+- sakura woi
+- sakura world
+- sakura x
+- sakura x sakura
+- sakura x sakura x
+- sakura x simulator
+- sakura xina
+- sakura yang asli
+- sakura yang baru
+- sakura yang biasa
+- sakura yang lama
+- sakura yang terbaru
+- sakura zombie
+- sakura zombie simulator
+- sakura zombie simulator school
