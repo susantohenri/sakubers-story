@@ -21,6 +21,7 @@ script_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.dirname(script_dir)
 aso_gap_dir = os.path.normpath(os.path.join(project_root, '..', 'aso-gap'))
 output_file = os.path.join(script_dir, 'KEYWORDS_PROVEN.md')
+progress_file = os.path.join(script_dir, '.scrape_progress.txt')
 
 # Windows / POSIX python binary inside aso-gap venv
 if sys.platform == 'win32':
@@ -60,6 +61,24 @@ def save_keywords(all_keywords):
         f.write('## List:\n\n')
         for kw in sorted(all_keywords):
             f.write(f'- {kw}\n')
+
+
+def load_completed_seeds():
+    """Baca seed yang sudah selesai dari file progress (untuk resume)."""
+    completed = set()
+    if os.path.exists(progress_file):
+        with open(progress_file, 'r', encoding='utf-8') as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    completed.add(line)
+    return completed
+
+
+def mark_seed_completed(seed):
+    """Tandai seed sebagai selesai di file progress (di-append per seed)."""
+    with open(progress_file, 'a', encoding='utf-8') as f:
+        f.write(seed + '\n')
 
 
 def run_seed(seed, all_keywords):
@@ -109,10 +128,16 @@ def main():
     all_keywords = load_existing_keywords()
     print(f'Existing proven keywords loaded: {len(all_keywords)}')
 
-    for i, seed in enumerate(seeds, 1):
-        print(f'\n[{i}/{len(seeds)}]', end=' ')
+    completed = load_completed_seeds()
+    pending = [s for s in seeds if s not in completed]
+    if completed:
+        print(f'Resuming: skipping {len(seeds) - len(pending)} already completed seed(s)')
+
+    for i, seed in enumerate(pending, 1):
+        print(f'\n[{i}/{len(pending)}]', end=' ')
         try:
             run_seed(seed, all_keywords)
+            mark_seed_completed(seed)
         except subprocess.CalledProcessError as e:
             print(f'  ERROR scraping seed "{seed}": {e}')
         except Exception as e:
