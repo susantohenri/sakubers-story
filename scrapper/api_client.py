@@ -9,6 +9,7 @@ Responsibilities:
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 import time
@@ -18,6 +19,7 @@ import requests
 import yt_dlp
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+logger = logging.getLogger(__name__)
 CONFIG_PATH = os.path.join(ROOT_DIR, "config.json")
 
 DEFAULTS = {
@@ -265,18 +267,8 @@ def resolve_channel_to_canonical(
             canonical = _canonical_from_url(item)
             if not canonical:
                 return None, None, f"URL tidak dikenali sebagai channel YouTube: {item}"
-            # Untuk URL /c/{custom}, coba resolusi ke channel_id via yt-dlp
-            # agar dedupe lebih akurat (cocok dengan channel/{id}).
-            if "/c/" in canonical:
-                try:
-                    info = ydl.extract_info(canonical, download=False)
-                    if info:
-                        cid = info.get("channel_id") or info.get("uploader_id")
-                        if cid:
-                            canonical = f"https://www.youtube.com/channel/{cid}/shorts"
-                            return canonical, cid, None
-                except Exception:
-                    pass  # fall back to /c/{custom}/shorts canonical
+            # Untuk URL /c/{custom}: gunakan kanonis /c/{custom}/shorts langsung.
+            # Resolusi ke channel_id via yt-dlp bisa hang; tidak kritis untuk dedupe.
             return canonical, None, None
         if kind == "handle":
             return _canonical_from_handle(item), None, None

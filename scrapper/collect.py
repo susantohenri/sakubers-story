@@ -102,6 +102,7 @@ def run_collect() -> int:
         "quiet": True,
         "no_warnings": True,
         "ignoreerrors": True,
+        "socket_timeout": 10,
     }
 
     # --- Normalisasi & resolusi semua sumber channel ---

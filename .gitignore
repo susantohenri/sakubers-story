@@ -23,3 +23,19 @@ Thumbs.db
 .env
 scrapper/.env
 scrapper/logs/*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Scrapper pipeline outputs (work files, generated per run)
+scrapper/candidates.json
+scrapper/categories.json
+scrapper/classified.json
+
+# Keyword folder
+keywords/__pycache__/
+keywords/.scrape_progress.txt
