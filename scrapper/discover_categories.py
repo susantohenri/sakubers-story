@@ -102,7 +102,7 @@ def _merge_prompt(categories: List[Dict[str, str]], max_categories: int) -> str:
 def run_discover() -> int:
     cfg = load_config()
     batch_size = int(cfg.get("api", {}).get("batch_size", 20) or 20)
-    max_categories = int(cfg.get("max_categories", 30) or 30)
+    max_categories = int(cfg.get("max_categories", 50) or 50)
 
     videos = load_candidates()
     if not videos:

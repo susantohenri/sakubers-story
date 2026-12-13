@@ -98,7 +98,9 @@ Buat satu file konfigurasi utama `scrapper/config.json` untuk seluruh pengaturan
     
 - Jumlah minimum video per gallery (default 5).
 
-- Jumlah maksimum kategori final (default 30).
+- Jumlah maksimum video per gallery (default 25).
+
+- Jumlah maksimum kategori final (default 50).
 
 Contoh struktur konfigurasi (isi API sesuai lingkungan yang tersedia):
 
@@ -109,7 +111,8 @@ Contoh struktur konfigurasi (isi API sesuai lingkungan yang tersedia):
   ],
   "max_videos_per_channel": 250,
   "min_videos_per_gallery": 5,
-  "max_categories": 30,
+  "max_videos_per_gallery": 25,
+  "max_categories": 50,
   "api": {
     "base_url": "",
     "endpoint": "",
@@ -280,7 +283,9 @@ Ketentuan:
     
 - Jumlah minimum video per gallery harus configurable, default 5.
     
-- Batasi jumlah kategori final dengan konfigurasi, default maksimal 30.
+- Batasi jumlah video per gallery dengan `max_videos_per_gallery` di konfigurasi, default 25. Urutkan video terlebih dahulu, lalu ambil 25 pertama.
+
+- Batasi jumlah kategori final dengan konfigurasi, default maksimal 50.
     
 - Urutkan video secara konsisten.
     
@@ -399,3 +404,35 @@ Pekerjaan dianggap selesai jika:
     
 
 Mulai dengan memeriksa project dan konfigurasi FreeLLM API lokal yang tersedia. Setelah itu implementasikan seluruh pipeline, jalankan pengujian, perbaiki error, dan laporkan file yang dibuat serta command untuk menjalankannya.
+
+## 12. Catatan perubahan
+
+### 2026-12-13 — Batas kategori 50 dan batas 25 video per kategori
+
+Perubahan:
+
+- `scrapper/config.json`: `max_categories` diubah dari `30` menjadi `50`.
+- `scrapper/config.json`: field baru `max_videos_per_gallery` dengan nilai `25`.
+- `scrapper/api_client.py`: nilai default `max_categories` menjadi `50`, dan default baru `max_videos_per_gallery` = `25` ditambahkan.
+- `scrapper/discover_categories.py`: default `max_categories` menjadi `50`, jadi AI diminta menggabungkan kategori sampai maksimal 50 item.
+- `scrapper/build_gallery.py`: membaca `max_videos_per_gallery` (default 25). Video di setiap gallery diurutkan berdasarkan ID, lalu hanya 25 video pertama yang dipakai. Ringkasan build menampilkan nilai batas ini.
+- `scrapper/local_categorize.py`: file baru, classifier kata kunci pengganti tahap discover + categorize saat FreeLLM API tidak tersedia.
+- `scrapper/README.md`: contoh `config.json`, tabel field, dan petunjuk klasifikasi lokal diperbarui.
+
+Pengkategorian diulang tanpa FreeLLM API karena API lokal belum terpasang. File baru `scrapper/local_categorize.py` dipakai sebagai pengganti tahap discover + categorize: kategori ditentukan dari tema yang muncul pada judul dan video diklasifikasi dengan aturan kata kunci. Format output sama dengan tahap AI, jadi `build_gallery.py` tidak berubah.
+
+Hasil pengulangan:
+
+- `categories.json` dan `classified.json` lama dikosongkan (cadangan: `scrapper/categories.before-50cat.json`, `scrapper/classified.before-50cat.json`).
+- Kategori: 15 menjadi 39 (batas 50).
+- Video kandidat: 3998. Video dengan kategori: 2050. Video tanpa kategori: 1948 (dilewati saat build).
+- Build: 39 gallery, 837 entri video, maksimal 25 video per gallery. `data.json` di root sudah ditimpa.
+
+Command:
+
+```
+python local_categorize.py   # pengganti discover + categorize saat API tidak ada
+python run.py build
+```
+
+Jika FreeLLM API sudah tersedia, jalankan pipeline AI seperti biasa: `python run.py discover` lalu `python run.py categorize`, lalu `python run.py build`.

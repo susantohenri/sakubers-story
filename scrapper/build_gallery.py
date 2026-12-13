@@ -26,7 +26,8 @@ Ketentuan:
 - Thumbnail gallery diambil dari video pertama dalam gallery.
 - Video tanpa kategori tidak dimasukkan.
 - Hapus gallery yang terlalu sedikit isi (min_videos_per_gallery, default 5).
-- Batasi jumlah kategori final (max_categories, default 30).
+- Batasi jumlah video per gallery (max_videos_per_gallery, default 25).
+- Batasi jumlah kategori final (max_categories, default 50).
 - Urutkan video secara konsisten.
 - Timpa ../data.json saat build berhasil.
 """
@@ -126,10 +127,12 @@ def run_build() -> int:
         cfg = None
 
     min_per_gallery = 5
-    max_categories = 30
+    max_per_gallery = 25
+    max_categories = 50
     if cfg:
         min_per_gallery = int(cfg.get("min_videos_per_gallery", 5) or 5)
-        max_categories = int(cfg.get("max_categories", 30) or 30)
+        max_per_gallery = int(cfg.get("max_videos_per_gallery", 25) or 25)
+        max_categories = int(cfg.get("max_categories", 50) or 50)
 
     # Limit categories to max_categories (keep order from categories.json).
     limited_categories = categories[:max_categories]
@@ -169,8 +172,10 @@ def run_build() -> int:
                 }
             )
 
-        # Sort consistently by video id
+        # Sort consistently by video id, then keep only the first max_per_gallery
         gallery_videos.sort(key=lambda v: v["id"])
+        if max_per_gallery > 0 and len(gallery_videos) > max_per_gallery:
+            gallery_videos = gallery_videos[:max_per_gallery]
 
         if len(gallery_videos) < min_per_gallery:
             discarded_galleries += 1
@@ -210,6 +215,7 @@ def run_build() -> int:
     print(f"Gallery dihasilkan          : {len(galleries)}")
     print(f"Gallery dibuang (< min vid) : {discarded_galleries}")
     print(f"Min video per gallery       : {min_per_gallery}")
+    print(f"Maks video per gallery      : {max_per_gallery}")
     print(f"Total video di semua gallery: {total_gallery_videos}")
     print(f"Output                      : {DATA_JSON_PATH}")
     print("=" * 60 + "\n")

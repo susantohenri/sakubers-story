@@ -43,7 +43,8 @@ Edit `scrapper/config.json`. Bagian yang wajib diisi sesuai lingkungan Anda:
   ],
   "max_videos_per_channel": 250,
   "min_videos_per_gallery": 5,
-  "max_categories": 30,
+  "max_videos_per_gallery": 25,
+  "max_categories": 50,
   "api": {
     "base_url": "http://127.0.0.1:31415/v1",
     "endpoint": "/chat/completions",
@@ -61,7 +62,8 @@ Edit `scrapper/config.json`. Bagian yang wajib diisi sesuai lingkungan Anda:
 | `channels` | Array sumber channel. Bisa berupa URL channel (dengan atau tanpa akhiran `/shorts`), handle seperti `@nama-channel`, atau nama channel biasa. Tidak ada jumlah minimum/maksimum. |
 | `max_videos_per_channel` | Batas Shorts per channel (default 250). Harus bilangan bulat positif jika diisi. |
 | `min_videos_per_gallery` | Jumlah minimum video agar gallery tidak dibuang (default 5). |
-| `max_categories` | Jumlah maksimum kategori final (default 30). |
+| `max_videos_per_gallery` | Jumlah maksimum video di setiap gallery (default 25). Video dipilih dari ID yang sudah diurutkan. |
+| `max_categories` | Jumlah maksimum kategori final (default 50). |
 | `api.base_url` | Base URL FreeLLM API lokal Anda. |
 | `api.endpoint` | Endpoint API (misalnya `/chat/completions`). Kosongkan jika base_url sudah lengkap. |
 | `api.model` | Model yang digunakan. |
@@ -98,6 +100,17 @@ python run.py all
 
 Setiap tahap bisa dijalankan secara terpisah untuk debugging dan resume.
 
+### Tanpa FreeLLM API (klasifikasi lokal)
+
+Jika FreeLLM API lokal belum tersedia, tahap discover + categorize bisa diganti dengan classifier kata kunci:
+
+```bash
+python local_categorize.py   # menulis categories.json dan classified.json
+python run.py build
+```
+
+`local_categorize.py` memakai daftar kategori internal yang mengikuti tema pada judul video, lalu mencocokkan kata kunci di setiap judul. Satu video boleh masuk beberapa kategori. Batas `max_categories` dan `min_videos_per_gallery` tetap dipakai. Hasilnya sama formatnya dengan tahap AI, jadi `python run.py build` langsung bisa dijalankan setelahnya.
+
 ## Lokasi output
 
 | File | Lokasi | Keterangan |
@@ -128,7 +141,7 @@ Jika proses terputus di tengah jalan, jalankan kembali command yang sama; ia aka
 | `FREELLM_API_KEY belum disetel` | Set variabel lingkungan `FREELLM_API_KEY` sebelum menjalankan |
 | Channel gagal di-resolusi | Nama channel ambigu atau tidak ditemukan; periksa ejaan / gunakan handle `@...` atau URL channel |
 | 0 video terkumpul | Periksa koneksi internet, apakah channel benar-benar ada dan memiliki Shorts, serta batas `max_videos_per_channel` |
-| 0 kategori / 0 klasifikasi | Pastikan FreeLLM API lokal dapat diakses, `base_url`/`endpoint`/`model` benar, dan `FREELLM_API_KEY` benar |
+| 0 kategori / 0 klasifikasi | Pastikan FreeLLM API lokal dapat diakses, `base_url`/`endpoint`/`model` benar, dan `FREELLM_API_KEY` benar. Jika API belum ada, jalankan `python local_categorize.py` |
 | `data.json` tidak berubah | Pipeline gagal sebelum tahap build berhasil (lihat pesan error); data.json lama tetap utuh |
 
 ## Penjadwalan dengan GitHub Actions

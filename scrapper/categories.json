@@ -1,77 +1,197 @@
 [
   {
-    "id": "sakura-school",
-    "title": "Sakura School",
-    "description": "Kategori tentang sakura school (ditemukan dalam 3328 video)"
+    "id": "cinta-dan-pacaran",
+    "title": "Cinta dan Pacaran",
+    "description": "Hubungan romantis, gebetan, jadian, dan patah hati"
   },
   {
-    "id": "sekolah",
-    "title": "Sekolah",
-    "description": "Kategori tentang sekolah (ditemukan dalam 3247 video)"
-  },
-  {
-    "id": "simulator-gameplay",
-    "title": "Simulator Gameplay",
-    "description": "Kategori tentang simulator gameplay (ditemukan dalam 3228 video)"
-  },
-  {
-    "id": "drama-cerita",
-    "title": "Drama Cerita",
-    "description": "Kategori tentang drama cerita (ditemukan dalam 1259 video)"
-  },
-  {
-    "id": "shorts-viral",
-    "title": "Shorts Viral",
-    "description": "Kategori tentang shorts viral (ditemukan dalam 1187 video)"
-  },
-  {
-    "id": "viral",
-    "title": "Viral",
-    "description": "Kategori tentang viral (ditemukan dalam 803 video)"
-  },
-  {
-    "id": "tren",
-    "title": "Tren",
-    "description": "Kategori tentang tren (ditemukan dalam 143 video)"
-  },
-  {
-    "id": "komedi",
-    "title": "Komedi",
-    "description": "Kategori tentang komedi (ditemukan dalam 143 video)"
-  },
-  {
-    "id": "romansa",
-    "title": "Romansa",
-    "description": "Kategori tentang romansa (ditemukan dalam 105 video)"
-  },
-  {
-    "id": "persahabatan",
-    "title": "Persahabatan",
-    "description": "Kategori tentang persahabatan (ditemukan dalam 94 video)"
-  },
-  {
-    "id": "kehidupan",
-    "title": "Kehidupan",
-    "description": "Kategori tentang kehidupan (ditemukan dalam 62 video)"
-  },
-  {
-    "id": "cerita",
-    "title": "Cerita",
-    "description": "Kategori tentang cerita (ditemukan dalam 41 video)"
+    "id": "cinta-segitiga",
+    "title": "Cinta Segitiga",
+    "description": "Konflik hubungan dengan orang ketiga atau perselingkuhan"
   },
   {
     "id": "keluarga",
     "title": "Keluarga",
-    "description": "Kategori tentang keluarga (ditemukan dalam 40 video)"
+    "description": "Cerita tentang orang tua, saudara, dan kehidupan keluarga"
   },
   {
-    "id": "horror",
-    "title": "Horror",
-    "description": "Kategori tentang horror (ditemukan dalam 40 video)"
+    "id": "broken-home",
+    "title": "Broken Home",
+    "description": "Keluarga yang berantakan, perceraian, dan anak yang terlantar"
+  },
+  {
+    "id": "hantu-dan-horor",
+    "title": "Hantu dan Horor",
+    "description": "Cerita hantu, makhluk halus, dan adegan seram"
+  },
+  {
+    "id": "pembullyan",
+    "title": "Pembullyan",
+    "description": "Perundungan di sekolah dan korban yang direndahkan"
+  },
+  {
+    "id": "balas-dendam",
+    "title": "Balas Dendam",
+    "description": "Tokoh yang membalas perlakuan buruk orang lain"
+  },
+  {
+    "id": "pertemanan",
+    "title": "Pertemanan",
+    "description": "Persahabatan, teman baik, dan teman palsu"
+  },
+  {
+    "id": "sekolah",
+    "title": "Kehidupan Sekolah",
+    "description": "Suasana sekolah, kelas, murid, dan kegiatan belajar"
+  },
+  {
+    "id": "guru",
+    "title": "Guru dan Murid",
+    "description": "Hubungan guru dengan murid di sekolah"
+  },
+  {
+    "id": "murid-pindahan",
+    "title": "Murid Pindahan",
+    "description": "Murid baru yang datang ke sekolah"
+  },
+  {
+    "id": "kaya-vs-miskin",
+    "title": "Kaya vs Miskin",
+    "description": "Perbedaan hidup orang kaya dan orang miskin"
+  },
+  {
+    "id": "penampilan",
+    "title": "Penampilan dan Gaya",
+    "description": "Baju, dandanan, dan penampilan sehari-hari"
+  },
+  {
+    "id": "kecelakaan",
+    "title": "Kecelakaan",
+    "description": "Tabrakan, tertabrak, dan kejadian berbahaya"
+  },
+  {
+    "id": "kematian",
+    "title": "Kematian dan Duka",
+    "description": "Tokoh yang meninggal dan suasana berkabung"
+  },
+  {
+    "id": "cerita-sedih",
+    "title": "Cerita Sedih",
+    "description": "Adegan menyedihkan dan tangisan"
+  },
+  {
+    "id": "komedi",
+    "title": "Komedi dan Lelucon",
+    "description": "Adegan lucu, lawakan, dan parodi"
+  },
+  {
+    "id": "prank",
+    "title": "Prank",
+    "description": "Lelucon yang menjebak orang lain"
+  },
+  {
+    "id": "trend-dan-tantangan",
+    "title": "Trend dan Tantangan",
+    "description": "Mengikuti trend, challenge, dan konten viral"
+  },
+  {
+    "id": "dance",
+    "title": "Dance",
+    "description": "Gerakan dansa dan joget mengikuti musik"
+  },
+  {
+    "id": "musik",
+    "title": "Musik dan Nyanyi",
+    "description": "Menyanyi, memutar musik, dan suara"
+  },
+  {
+    "id": "gacha",
+    "title": "Gacha Club",
+    "description": "Konten Gacha Club dan Gacha Life"
+  },
+  {
+    "id": "edit-dan-transisi",
+    "title": "Edit dan Transisi",
+    "description": "Video edit, transisi, dan efek visual"
+  },
+  {
+    "id": "rumah-tangga",
+    "title": "Rumah Tangga",
+    "description": "Kehidupan suami istri dan masalah rumah tangga"
+  },
+  {
+    "id": "kehamilan-dan-bayi",
+    "title": "Kehamilan dan Bayi",
+    "description": "Kehamilan, kelahiran, dan bayi"
+  },
+  {
+    "id": "sakit-dan-rumah-sakit",
+    "title": "Sakit dan Rumah Sakit",
+    "description": "Tokoh sakit, dirawat, atau ke rumah sakit"
+  },
+  {
+    "id": "polisi-dan-penjahat",
+    "title": "Polisi dan Penjahat",
+    "description": "Aksi polisi, pencuri, dan kejahatan"
+  },
+  {
+    "id": "kendaraan",
+    "title": "Kendaraan",
+    "description": "Motor, mobil, dan perjalanan"
   },
   {
     "id": "kuliner",
     "title": "Kuliner",
-    "description": "Kategori tentang kuliner (ditemukan dalam 27 video)"
+    "description": "Makanan, jajanan, dan kegiatan makan"
+  },
+  {
+    "id": "binatang",
+    "title": "Binatang",
+    "description": "Hewan peliharaan dan binatang di sekitar"
+  },
+  {
+    "id": "liburan",
+    "title": "Liburan",
+    "description": "Jalan-jalan, pantai, dan waktu libur"
+  },
+  {
+    "id": "ulang-tahun",
+    "title": "Ulang Tahun",
+    "description": "Pesta ulang tahun dan hadiah"
+  },
+  {
+    "id": "ramadhan",
+    "title": "Ramadhan dan Lebaran",
+    "description": "Puasa, Ramadhan, dan Idul Fitri"
+  },
+  {
+    "id": "religi-dan-nasihat",
+    "title": "Religi dan Nasihat",
+    "description": "Pesan agama, nasihat hidup, dan motivasi"
+  },
+  {
+    "id": "bisnis-dan-jualan",
+    "title": "Bisnis dan Jualan",
+    "description": "Berjualan, toko, dan kegiatan usaha"
+  },
+  {
+    "id": "misteri",
+    "title": "Misteri",
+    "description": "Kejadian aneh yang penuh teka-teki"
+  },
+  {
+    "id": "persaingan",
+    "title": "Persaingan",
+    "description": "Lomba, kompetisi, dan adu kemampuan"
+  },
+  {
+    "id": "perampasan",
+    "title": "Perampasan",
+    "description": "Barang dirampas atau diambil orang lain"
+  },
+  {
+    "id": "berkelahi",
+    "title": "Berkelahi",
+    "description": "Perkelahian dan konflik fisik"
   }
 ]
