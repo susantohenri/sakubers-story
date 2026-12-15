@@ -330,37 +330,37 @@ def extract_shorts(
 ) -> Tuple[List[Dict[str, Any]], Optional[str]]:
     """Extract HANYA YouTube Shorts metadata dari channel shorts URL.
 
-    Memaksa tab /shorts melalui yt-dlp youtubetab, lalu memfilter entri
-    yang durasinya > 60 detik (bukan Shorts). Tidak mengunduh video/audio.
+    Tahap 1: Ambil daftar video ID dari tab /shorts (extract_flat, cepat).
+    Tahap 2: Fetch detail tiap video dengan extractor 'youtube' + lang=id
+             untuk dapat judul terlokalisasi (bahasa Indonesia).
 
     Returns (videos, error). Setiap video berisi hanya:
     id, title, url, duration_seconds, channel.
     """
-    opts = {
+    # --- Tahap 1: Dapatkan video IDs dari tab /shorts ---
+    flat_opts = {
         "extract_flat": True,
         "skip_download": True,
         "playlistend": max_videos,
         "quiet": True,
         "no_warnings": True,
         "ignoreerrors": True,
-        # Paksa yt-dlp mengambil tab Shorts dan lewati auth wall jika ada.
         "extractor_args": {
             "youtubetab": {"skip": ["auth"]},
         },
     }
-    merged = dict(ydl.params)
-    merged.update(opts)
+    merged_flat = dict(ydl.params)
+    merged_flat.update(flat_opts)
 
-    videos: List[Dict[str, Any]] = []
-    skipped_non_shorts = 0
+    video_ids: List[str] = []
     try:
-        with yt_dlp.YoutubeDL(merged) as y:
+        with yt_dlp.YoutubeDL(merged_flat) as y:
             info = y.extract_info(canonical_url, download=False)
     except Exception as exc:
-        return videos, str(exc)
+        return [], str(exc)
 
     if not info:
-        return videos, "Tidak ada data yang dikembalikan yt-dlp"
+        return [], "Tidak ada data yang dikembalikan yt-dlp"
 
     entries = info.get("entries") if isinstance(info.get("entries"), list) else None
     if entries is None:
@@ -372,8 +372,6 @@ def extract_shorts(
         vid = entry.get("id") or entry.get("video_id")
         if not vid:
             continue
-        title = entry.get("title") or ""
-        url = entry.get("url") or entry.get("webpage_url") or f"https://www.youtube.com/watch?v={vid}"
         duration = entry.get("duration")
         try:
             duration = int(duration) if duration is not None else 0
@@ -382,19 +380,64 @@ def extract_shorts(
 
         # JAMIN: hanya ambil Shorts (durasi <= 60 detik).
         if duration > SHORTS_MAX_DURATION_SECONDS:
-            skipped_non_shorts += 1
             continue
 
-        channel = entry.get("channel") or entry.get("uploader") or ""
-        videos.append(
-            {
-                "id": str(vid),
-                "title": str(title),
-                "url": str(url),
-                "duration_seconds": duration,
-                "channel": str(channel),
-            }
-        )
+        video_ids.append(str(vid))
+        if len(video_ids) >= max_videos:
+            break
+
+    # --- Tahap 2: Fetch detail tiap video dengan lang=id ---
+    # Buat ydl instance baru dengan extractor_args youtube:lang=id
+    detail_opts = {
+        "skip_download": True,
+        "quiet": True,
+        "no_warnings": True,
+        "ignoreerrors": True,
+        "extractor_args": {
+            "youtube": {"lang": ["id"]},
+        },
+    }
+    merged_detail = dict(ydl.params)
+    merged_detail.update(detail_opts)
+
+    videos: List[Dict[str, Any]] = []
+    skipped_non_shorts = 0
+
+    with yt_dlp.YoutubeDL(merged_detail) as y:
+        for vid in video_ids:
+            try:
+                # Fetch halaman video individual untuk dapat judul terlokalisasi
+                info = y.extract_info(f"https://www.youtube.com/watch?v={vid}", download=False)
+            except Exception:
+                continue
+
+            if not info:
+                continue
+
+            # Durasi sudah dicek di tahap 1, tapi cek lagi untuk safety
+            duration = info.get("duration")
+            try:
+                duration = int(duration) if duration is not None else 0
+            except (TypeError, ValueError):
+                duration = 0
+
+            if duration > SHORTS_MAX_DURATION_SECONDS:
+                skipped_non_shorts += 1
+                continue
+
+            title = info.get("title") or ""
+            url = info.get("webpage_url") or f"https://www.youtube.com/watch?v={vid}"
+            channel = info.get("channel") or info.get("uploader") or ""
+
+            videos.append(
+                {
+                    "id": str(vid),
+                    "title": str(title),
+                    "url": str(url),
+                    "duration_seconds": duration,
+                    "channel": str(channel),
+                }
+            )
 
     if skipped_non_shorts:
         logger.info(
