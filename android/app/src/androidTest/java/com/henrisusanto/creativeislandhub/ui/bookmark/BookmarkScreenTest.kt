@@ -15,7 +15,7 @@ import com.henrisusanto.creativeislandhub.data.repository.BookmarkedVideo
 import com.henrisusanto.creativeislandhub.data.repository.ContentError
 import com.henrisusanto.creativeislandhub.data.repository.ContentResult
 import com.henrisusanto.creativeislandhub.stateTestGallery
-import com.henrisusanto.creativeislandhub.ui.theme.IjazahGusBahaTheme
+import com.henrisusanto.creativeislandhub.ui.theme.SakubersStoryTheme
 import com.henrisusanto.creativeislandhub.viewmodel.GalleryViewModel
 import java.io.IOException
 import org.junit.Assert.assertEquals
@@ -39,7 +39,7 @@ class BookmarkScreenTest {
         onVideoClick: (String, Int) -> Unit = { _, _ -> },
     ) {
         composeRule.setContent {
-            IjazahGusBahaTheme {
+            SakubersStoryTheme {
                 BookmarkScreen(
                     onVideoClick = onVideoClick,
                     viewModel = viewModel,

@@ -15,7 +15,7 @@ import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
 import com.henrisusanto.creativeislandhub.data.model.Gallery
 import com.henrisusanto.creativeislandhub.data.model.Video
-import com.henrisusanto.creativeislandhub.ui.theme.IjazahGusBahaTheme
+import com.henrisusanto.creativeislandhub.ui.theme.SakubersStoryTheme
 import com.henrisusanto.creativeislandhub.viewmodel.PlayerPlaybackState
 import com.henrisusanto.creativeislandhub.viewmodel.PlayerViewModel
 import org.junit.Assert.assertTrue
@@ -54,7 +54,7 @@ class PlayerScreenTest {
 
     private fun setPlayer(viewModel: PlayerViewModel, initialIndex: Int = 0) {
         composeRule.setContent {
-            IjazahGusBahaTheme {
+            SakubersStoryTheme {
                 PlayerScreenContent(
                     gallery = testGallery(),
                     initialIndex = initialIndex,

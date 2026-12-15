@@ -44,7 +44,7 @@ import com.henrisusanto.creativeislandhub.ui.navigation.NavRoutes
 import com.henrisusanto.creativeislandhub.ui.player.PlayerScreen
 import com.henrisusanto.creativeislandhub.ui.playlist.PlaylistScreen
 import com.henrisusanto.creativeislandhub.ui.settings.SettingsScreen
-import com.henrisusanto.creativeislandhub.ui.theme.IjazahGusBahaTheme
+import com.henrisusanto.creativeislandhub.ui.theme.SakubersStoryTheme
 import com.henrisusanto.creativeislandhub.viewmodel.GalleryViewModel
 
 class MainActivity : ComponentActivity() {
@@ -63,7 +63,7 @@ class MainActivity : ComponentActivity() {
             val themeMode by themePreferenceStore.themeMode.collectAsStateWithLifecycle()
             val adsConfig by container.adsConfig.collectAsStateWithLifecycle()
             val showPrivacyOptions = container.adManager.privacyOptionsRequired()
-            IjazahGusBahaTheme(themeMode = themeMode) {
+            SakubersStoryTheme(themeMode = themeMode) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background,

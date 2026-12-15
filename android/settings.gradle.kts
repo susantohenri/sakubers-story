@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ijazah-gus-baha"
+rootProject.name = "sakubers-story"
 include(":app")

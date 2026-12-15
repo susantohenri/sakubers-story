@@ -25,7 +25,7 @@ import com.henrisusanto.creativeislandhub.data.repository.WatchedVideo
 import com.henrisusanto.creativeislandhub.ui.gallery.GalleryScreen
 import com.henrisusanto.creativeislandhub.ui.navigation.NavRoutes
 import com.henrisusanto.creativeislandhub.ui.playlist.PlaylistScreen
-import com.henrisusanto.creativeislandhub.ui.theme.IjazahGusBahaTheme
+import com.henrisusanto.creativeislandhub.ui.theme.SakubersStoryTheme
 import com.henrisusanto.creativeislandhub.viewmodel.GalleryViewModel
 import org.junit.Rule
 import org.junit.Test
@@ -68,7 +68,7 @@ class PlayerBackNavigationTest {
         )
 
         composeRule.setContent {
-            IjazahGusBahaTheme {
+            SakubersStoryTheme {
                 val navController = rememberNavController()
                 NavHost(
                     navController = navController,

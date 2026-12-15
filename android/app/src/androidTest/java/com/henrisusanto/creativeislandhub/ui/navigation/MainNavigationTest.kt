@@ -17,7 +17,7 @@ import com.henrisusanto.creativeislandhub.data.model.GalleryResponse
 import com.henrisusanto.creativeislandhub.data.repository.BookmarkedVideo
 import com.henrisusanto.creativeislandhub.data.repository.ContentResult
 import com.henrisusanto.creativeislandhub.stateTestGallery
-import com.henrisusanto.creativeislandhub.ui.theme.IjazahGusBahaTheme
+import com.henrisusanto.creativeislandhub.ui.theme.SakubersStoryTheme
 import com.henrisusanto.creativeislandhub.viewmodel.GalleryViewModel
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -46,7 +46,7 @@ class MainNavigationTest {
         )
 
         composeRule.setContent {
-            IjazahGusBahaTheme {
+            SakubersStoryTheme {
                 AppNavigation(
                     galleryViewModel = viewModel,
                     playerContent = { modifier -> Box(modifier) },

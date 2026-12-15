@@ -11,7 +11,7 @@ import com.henrisusanto.creativeislandhub.data.model.GalleryResponse
 import com.henrisusanto.creativeislandhub.data.repository.ContentError
 import com.henrisusanto.creativeislandhub.data.repository.ContentResult
 import com.henrisusanto.creativeislandhub.stateTestGallery
-import com.henrisusanto.creativeislandhub.ui.theme.IjazahGusBahaTheme
+import com.henrisusanto.creativeislandhub.ui.theme.SakubersStoryTheme
 import com.henrisusanto.creativeislandhub.viewmodel.GalleryViewModel
 import com.henrisusanto.creativeislandhub.viewmodel.PlayerViewModel
 import java.io.IOException
@@ -25,7 +25,7 @@ class PlayerScreenStateTest {
 
     private fun setPlayer(galleryId: String, galleryViewModel: GalleryViewModel) {
         composeRule.setContent {
-            IjazahGusBahaTheme {
+            SakubersStoryTheme {
                 PlayerScreen(
                     galleryId = galleryId,
                     videoIndex = 0,

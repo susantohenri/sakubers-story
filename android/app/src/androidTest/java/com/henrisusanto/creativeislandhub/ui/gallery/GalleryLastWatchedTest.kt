@@ -12,7 +12,7 @@ import com.henrisusanto.creativeislandhub.data.repository.ContentResult
 import com.henrisusanto.creativeislandhub.data.model.Gallery
 import com.henrisusanto.creativeislandhub.data.repository.WatchedVideo
 import com.henrisusanto.creativeislandhub.stateTestGallery
-import com.henrisusanto.creativeislandhub.ui.theme.IjazahGusBahaTheme
+import com.henrisusanto.creativeislandhub.ui.theme.SakubersStoryTheme
 import com.henrisusanto.creativeislandhub.viewmodel.GalleryViewModel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -43,7 +43,7 @@ class GalleryLastWatchedTest {
         )
 
         composeRule.setContent {
-            IjazahGusBahaTheme {
+            SakubersStoryTheme {
                 GalleryScreen(
                     onGalleryClick = onGalleryClick,
                     onPlayVideo = onPlayVideo,

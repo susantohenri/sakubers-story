@@ -12,7 +12,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.henrisusanto.creativeislandhub.data.repository.ThemeMode
-import com.henrisusanto.creativeislandhub.ui.theme.IjazahGusBahaTheme
+import com.henrisusanto.creativeislandhub.ui.theme.SakubersStoryTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -29,7 +29,7 @@ class SettingsScreenTest {
     ) {
         composeRule.setContent {
             var mode by remember { mutableStateOf(initial) }
-            IjazahGusBahaTheme(themeMode = mode) {
+            SakubersStoryTheme(themeMode = mode) {
                 SettingsScreen(
                     themeMode = mode,
                     onThemeModeChange = { picked ->

@@ -16,7 +16,7 @@ import com.henrisusanto.creativeislandhub.data.model.GalleryResponse
 import com.henrisusanto.creativeislandhub.data.model.Video
 import com.henrisusanto.creativeislandhub.data.repository.ContentResult
 import com.henrisusanto.creativeislandhub.ui.gallery.GalleryScreen
-import com.henrisusanto.creativeislandhub.ui.theme.IjazahGusBahaTheme
+import com.henrisusanto.creativeislandhub.ui.theme.SakubersStoryTheme
 import com.henrisusanto.creativeislandhub.viewmodel.GalleryViewModel
 import org.junit.Rule
 import org.junit.Test
@@ -43,7 +43,7 @@ class ThumbnailPlaceholderTest {
         )
 
         composeRule.setContent {
-            IjazahGusBahaTheme {
+            SakubersStoryTheme {
                 GalleryScreen(
                     onGalleryClick = {},
                     viewModel = GalleryViewModel(
@@ -72,7 +72,7 @@ class ThumbnailPlaceholderTest {
     @Test
     fun thumbnailWithoutModelShowsPlaceholder() {
         composeRule.setContent {
-            IjazahGusBahaTheme {
+            SakubersStoryTheme {
                 Thumbnail(
                     model = null,
                     contentDescription = "Thumbnail tanpa model",

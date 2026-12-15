@@ -16,7 +16,7 @@ private val DarkColors = darkColorScheme()
  * [ThemeMode.SYSTEM] follows the device setting; the other modes force a scheme.
  */
 @Composable
-fun IjazahGusBahaTheme(
+fun SakubersStoryTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
     content: @Composable () -> Unit,
 ) {

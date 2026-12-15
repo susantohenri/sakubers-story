@@ -23,7 +23,7 @@ import com.henrisusanto.creativeislandhub.data.model.Video
 import com.henrisusanto.creativeislandhub.data.repository.ContentResult
 import com.henrisusanto.creativeislandhub.ui.navigation.NavRoutes
 import com.henrisusanto.creativeislandhub.ui.playlist.PlaylistScreen
-import com.henrisusanto.creativeislandhub.ui.theme.IjazahGusBahaTheme
+import com.henrisusanto.creativeislandhub.ui.theme.SakubersStoryTheme
 import com.henrisusanto.creativeislandhub.viewmodel.GalleryViewModel
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -63,7 +63,7 @@ class GalleryPlaylistFlowTest {
         )
 
         composeRule.setContent {
-            IjazahGusBahaTheme {
+            SakubersStoryTheme {
                 val navController = rememberNavController()
                 NavHost(
                     navController = navController,

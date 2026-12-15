@@ -11,7 +11,7 @@ import com.henrisusanto.creativeislandhub.data.model.GalleryResponse
 import com.henrisusanto.creativeislandhub.data.repository.ContentError
 import com.henrisusanto.creativeislandhub.data.repository.ContentResult
 import com.henrisusanto.creativeislandhub.stateTestGallery
-import com.henrisusanto.creativeislandhub.ui.theme.IjazahGusBahaTheme
+import com.henrisusanto.creativeislandhub.ui.theme.SakubersStoryTheme
 import com.henrisusanto.creativeislandhub.viewmodel.GalleryViewModel
 import java.io.IOException
 import org.junit.Rule
@@ -24,7 +24,7 @@ class PlaylistScreenStateTest {
 
     private fun setPlaylist(viewModel: GalleryViewModel) {
         composeRule.setContent {
-            IjazahGusBahaTheme {
+            SakubersStoryTheme {
                 PlaylistScreen(
                     galleryId = "gallery-one",
                     onBack = {},
