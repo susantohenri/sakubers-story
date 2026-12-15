@@ -1,6 +1,6 @@
-"""Pengganti AI lokal: penemuan kategori dan klasifikasi tanpa FreeLLM API.
+"""Pengganti AI lokal: penemuan kategori dan klasifikasi tanpa Kilo AI Gateway.
 
-Dipakai saat FreeLLM API lokal tidak tersedia. Skrip ini:
+Dipakai saat Kilo AI Gateway tidak tersedia. Skrip ini:
 1. Menentukan daftar kategori (maksimal `max_categories`, default 50) berdasarkan
    tema yang benar-benar muncul di judul video kandidat.
 2. Mengklasifikasi setiap video memakai aturan kata kunci pada judul.

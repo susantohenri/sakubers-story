@@ -25,7 +25,6 @@
     "https://www.youtube.com/@macca-b3x/shorts",
     "https://www.youtube.com/@rohmahch/shorts",
     "https://www.youtube.com/channel/UCxDitCVPirAIWwVbCiJwH5Q",
-    "https://www.youtube.com/channel/UCqNL_1-q9CDAFrfcNhR3PTg",
     "https://www.youtube.com/c/Japuligames",
     "https://www.youtube.com/@Lulukahf",
     "https://www.youtube.com/channel/UCR6I4VCPV2C_7U5w8x9laNA",
@@ -39,12 +38,12 @@
   "max_videos_per_gallery": 25,
   "max_categories": 50,
   "api": {
-    "base_url": "http://127.0.0.1:31415/v1",
+    "base_url": "https://ai-gateway.kilo.ai/api/v1",
     "endpoint": "/chat/completions",
-    "model": "",
-    "api_key": "${FREELLM_API_KEY}",
+    "model": "kilo-auto/free",
+    "api_key": "",
     "timeout_seconds": 60,
     "retries": 3,
-    "batch_size": 20
+    "batch_size": 50
   }
 }

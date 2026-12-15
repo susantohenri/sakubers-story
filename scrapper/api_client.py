@@ -1,8 +1,8 @@
 """Shared helpers for the Sakubers Story YouTube Shorts gallery scrapper pipeline.
 
 Responsibilities:
-- Load and normalize scrapper/config.json (substitute ${FREELLM_API_KEY} from env).
-- Reusable FreeLLM API client (single function used by discover + categorize).
+- Load and normalize scrapper/config.json (substitute ${KILO_API_KEY} from env).
+- Reusable Kilo AI Gateway client (single function used by discover + categorize).
 - YouTube channel source normalization / canonical URL resolution via yt-dlp.
 """
 
@@ -84,7 +84,7 @@ def get_api_key(cfg: Dict[str, Any]) -> str:
 
 
 # ---------------------------------------------------------------------------
-# FreeLLM API client (single reusable function)
+# Kilo AI Gateway client (single reusable function)
 # ---------------------------------------------------------------------------
 
 def _strip_code_fence(text: str) -> str:
@@ -95,18 +95,19 @@ def _strip_code_fence(text: str) -> str:
     return text.strip()
 
 
-def call_freellm(
+def call_llm(
     cfg: Dict[str, Any],
     prompt: str,
     system_prompt: Optional[str] = None,
     *,
     expect_json: bool = True,
 ) -> Any:
-    """Send a prompt to the local FreeLLM API and return the parsed result.
+    """Send a prompt to the Kilo AI Gateway and return the parsed result.
 
     This is THE reusable function used by every AI stage in the pipeline.
-    It never sends data to an external AI service -- only to the configured
-    local base_url/endpoint.
+    It sends data to the configured OpenAI-compatible base_url/endpoint
+    (Kilo Gateway by default). The free model kilo-auto/free works keyless;
+    if api.api_key is set, an Authorization: Bearer header is sent.
 
     Behavior:
     - Builds the request URL from api.base_url + api.endpoint.

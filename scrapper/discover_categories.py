@@ -1,7 +1,7 @@
 """Tahap 2: Penemuan kategori otomatis.
 
 Membaca candidates.json, membagi judul video menjadi batch (ukuran dikonfigurasi),
-mengirim setiap batch ke FreeLLM API untuk menemukan tema/konten yang muncul,
+mengirim setiap batch ke Kilo AI Gateway untuk menemukan tema/konten yang muncul,
 menggabungkan hasil, lalu meminta AI menggabungkan kategori duplikat/similar.
 Hasil disimpan ke categories.json: [{id, title, description}].
 """
@@ -12,10 +12,11 @@ import json
 import os
 import re
 import sys
+import time
 import logging
 from typing import Any, Dict, List, Optional
 
-from api_client import load_config, call_freellm
+from api_client import load_config, call_llm
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 CANDIDATES_PATH = os.path.join(ROOT_DIR, "candidates.json")
@@ -101,7 +102,7 @@ def _merge_prompt(categories: List[Dict[str, str]], max_categories: int) -> str:
 
 def run_discover() -> int:
     cfg = load_config()
-    batch_size = int(cfg.get("api", {}).get("batch_size", 20) or 20)
+    batch_size = int(cfg.get("api", {}).get("batch_size", 50) or 50)
     max_categories = int(cfg.get("max_categories", 50) or 50)
 
     videos = load_candidates()
@@ -116,33 +117,43 @@ def run_discover() -> int:
 
     logger.info("Total judul video: %d, batch_size: %d", len(titles), batch_size)
 
-    # --- Kirim setiap batch ke FreeLLM ---
+    # --- Kirim setiap batch ke Kilo AI Gateway ---
     all_categories: List[Dict[str, str]] = []
     total_batches = (len(titles) + batch_size - 1) // batch_size
+    started = time.time()
+    logger.info("Mulai %d batch; progress akan dicetak tiap batch", total_batches)
     for b in range(total_batches):
         batch = titles[b * batch_size:(b + 1) * batch_size]
         prompt = _batch_prompt(batch, b * batch_size + 1)
-        result = call_freellm(cfg, prompt, expect_json=True)
+        result = call_llm(cfg, prompt, expect_json=True)
         if not result:
-            logger.warning("Batch %d/%d: tidak ada respons valid, dilewati", b + 1, total_batches)
+            logger.warning("Batch %d/%d: tidak ada respons valid, dilewati | elapsed %ds",
+                           b + 1, total_batches, int(time.time() - started))
             continue
         if not isinstance(result, list):
-            logger.warning("Batch %d/%d: respons bukan array, dilewati", b + 1, total_batches)
+            logger.warning("Batch %d/%d: respons bukan array, dilewati | elapsed %ds",
+                           b + 1, total_batches, int(time.time() - started))
             continue
+        before = len(all_categories)
         for cat in result:
             validated = _validate_category(cat)
             if validated:
                 all_categories.append(validated)
+        logger.info("Batch %d/%d selesai: %d judul | +%d kategori | total %d | elapsed %ds",
+                    b + 1, total_batches, len(batch), len(all_categories) - before,
+                    len(all_categories), int(time.time() - started))
 
-    logger.info("Kategori ditemukan dari semua batch: %d", len(all_categories))
+    logger.info("Kategori ditemukan dari semua batch: %d | elapsed %ds",
+                len(all_categories), int(time.time() - started))
 
     if not all_categories:
         logger.error("Tidak ada kategori yang ditemukan oleh AI.")
         return 1
 
     # --- Gabungkan duplikat / similiar ---
+    logger.info("Menggabung %d kategori menjadi maksimal %d...", len(all_categories), max_categories)
     merged_prompt = _merge_prompt(all_categories, max_categories)
-    final_result = call_freellm(cfg, merged_prompt, expect_json=True)
+    final_result = call_llm(cfg, merged_prompt, expect_json=True)
     final_categories: List[Dict[str, str]] = []
     if isinstance(final_result, list):
         for cat in final_result:
@@ -156,6 +167,9 @@ def run_discover() -> int:
             if cat["id"] not in seen:
                 seen.add(cat["id"])
                 final_categories.append(cat)
+
+    logger.info("Merge selesai: %d kategori | elapsed %ds",
+                len(final_categories), int(time.time() - started))
 
     # Pastikan ID unik dan batasi jumlah.
     seen: set = set()

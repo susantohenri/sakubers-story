@@ -1,6 +1,6 @@
 # Task: Build a Universal YouTube Shorts Gallery Generator
 
-Buat sebuah pipeline Python universal untuk mengumpulkan YouTube Shorts dari channel-channel yang ditentukan pengguna, menemukan kategori/tema konten secara otomatis menggunakan FreeLLM API lokal, mengelompokkan video, dan menghasilkan `data.json` yang kompatibel dengan Android app yang sudah ada. Pipeline tidak boleh mengunci niche, game, atau jumlah channel tertentu.
+Buat sebuah pipeline Python universal untuk mengumpulkan YouTube Shorts dari channel-channel yang ditentukan pengguna, menemukan kategori/tema konten secara otomatis menggunakan Kilo AI Gateway (model `kilo-auto/free`, keyless), mengelompokkan video, dan menghasilkan `data.json` yang kompatibel dengan Android app yang sudah ada. Pipeline tidak boleh mengunci niche, game, atau jumlah channel tertentu.
 
 ## 1. Aturan utama
 
@@ -14,7 +14,7 @@ Buat sebuah pipeline Python universal untuk mengumpulkan YouTube Shorts dari cha
     
 - Gunakan `yt-dlp` yang sudah tersedia.
     
-- Gunakan FreeLLM API lokal milik saya untuk seluruh proses AI.
+- Gunakan Kilo AI Gateway (model `kilo-auto/free`, keyless) untuk seluruh proses AI. Catatan: ini layanan cloud, jadi judul video dikirim ke server Kilo.
     
 - Tidak boleh membutuhkan kurasi atau klasifikasi manual.
     
@@ -76,7 +76,7 @@ Ambil dan simpan hanya informasi yt-dlp yang tercantum di atas; jangan menyimpan
 
 Jika durasi tidak tersedia, gunakan nilai 0.
 
-## 4. Integrasi FreeLLM API lokal
+## 4. Integrasi Kilo AI Gateway
 
 Buat satu file konfigurasi utama `scrapper/config.json` untuk seluruh pengaturan pipeline. Selain `channels` dan `max_videos_per_channel` pada bagian sebelumnya, sediakan pengaturan API berikut:
 
@@ -86,9 +86,9 @@ Buat satu file konfigurasi utama `scrapper/config.json` untuk seluruh pengaturan
     
 - Model
     
-- API key jika diperlukan
+- API key jika diperlukan (model `kilo-auto/free` tidak perlu; kalau memakai model berkey, isi `${KILO_API_KEY}`)
 
-- Simpan referensi `${FREELLM_API_KEY}` di `config.json`; baca kunci sebenarnya dari environment variable dan jangan commit kunci literal atau file `.env`.
+- Untuk `kilo-auto/free`, `api.api_key` boleh kosong. Kalau memakai model berkey, simpan referensi `${KILO_API_KEY}` di `config.json`; baca kunci sebenarnya dari environment variable dan jangan commit kunci literal atau file `.env`.
     
 - Timeout
     
@@ -114,26 +114,26 @@ Contoh struktur konfigurasi (isi API sesuai lingkungan yang tersedia):
   "max_videos_per_gallery": 25,
   "max_categories": 50,
   "api": {
-    "base_url": "",
-    "endpoint": "",
-    "model": "",
+    "base_url": "https://ai-gateway.kilo.ai/api/v1",
+    "endpoint": "/chat/completions",
+    "model": "kilo-auto/free",
     "api_key": "",
     "timeout_seconds": 60,
     "retries": 3,
-    "batch_size": 20
+    "batch_size": 50
   }
 }
 ```
 
-Jangan mengasumsikan format API tanpa memeriksa konfigurasi atau dokumentasi FreeLLM API lokal yang tersedia di project/lingkungan.
+Jangan mengasumsikan format API tanpa memeriksa konfigurasi atau dokumentasi Kilo AI Gateway yang tersedia di project/lingkungan.
 
 Jika belum ada informasi endpoint, buat konfigurasi yang mudah diubah dan dokumentasikan bagian yang harus saya isi.
 
-Implementasikan satu fungsi reusable untuk mengirim prompt ke FreeLLM API.
+Implementasikan satu fungsi reusable untuk mengirim prompt ke Kilo AI Gateway.
 
 Fungsi ini harus:
 
-- Mengirim request ke API lokal.
+- Mengirim request ke endpoint OpenAI-compatible (Kilo Gateway).
     
 - Menangani timeout dan koneksi gagal.
     
@@ -148,7 +148,7 @@ Fungsi ini harus:
 - Tidak menganggap respons model selalu valid.
     
 
-Jangan pernah mengirim data ke layanan AI eksternal.
+Karena setup ini memakai Kilo AI Gateway cloud, data judul video akan dikirim ke layanan tersebut. Jangan kirim data sensitif; untuk mode tanpa data eksternal, gunakan `local_categorize.py`.
 
 ## 5. Penemuan kategori otomatis
 
@@ -164,7 +164,7 @@ Alur:
     
 2. Membagi judul video menjadi batch yang ukurannya dapat dikonfigurasi.
     
-3. Mengirim setiap batch ke FreeLLM API.
+3. Mengirim setiap batch ke Kilo AI Gateway.
     
 4. Meminta AI menemukan tema atau jenis konten yang muncul dalam judul.
     
@@ -205,7 +205,7 @@ Tugas:
     
 2. Membaca `categories.json`.
     
-3. Mengirim judul video ke FreeLLM API dalam batch.
+3. Mengirim judul video ke Kilo AI Gateway dalam batch.
     
 4. Meminta AI menentukan kategori yang relevan untuk setiap video.
     
@@ -384,7 +384,7 @@ Pekerjaan dianggap selesai jika:
     
 2. Semua sumber valid dan unik setelah normalisasi di array `channels` pada `scrapper/config.json` diproses atau kegagalannya dilaporkan; duplikasi dilewati dan dihitung, tanpa jumlah channel yang di-hardcode.
     
-3. Konfigurasi FreeLLM API lokal jelas dan bisa diubah.
+3. Konfigurasi Kilo AI Gateway jelas dan bisa diubah.
     
 4. Setiap tahap bisa dijalankan secara terpisah.
     
@@ -394,7 +394,7 @@ Pekerjaan dianggap selesai jika:
     
 7. Hasil build menimpa `data.json` yang sudah ada di root project.
     
-8. Ada dokumentasi `scrapper/README.md` yang mencantumkan teknologi yang benar-benar digunakan serta panduan setup dan penggunaan: prasyarat, instalasi dependensi, konfigurasi FreeLLM API, pengaturan array `channels` dan batas video per channel di `config.json`, command tiap tahap dan pipeline lengkap, lokasi output, resume, dan troubleshooting. Dokumentasi juga menjelaskan cara menjadwalkan pipeline dengan GitHub Actions, termasuk konfigurasi `schedule` (cron UTC) dan pemicu manual, penyimpanan `FREELLM_API_KEY` sebagai GitHub Actions secret, izin minimum untuk menerbitkan perubahan `data.json`, serta cara memastikan runner dapat mengakses FreeLLM API. Jadwal harus memiliki switch opt-in melalui GitHub Actions variable `SCRAPPER_SCHEDULE_ENABLED`, dengan kondisi default mati (variable tidak disetel atau bernilai `false`); jadwal hanya menjalankan scraper jika nilainya `true`, dan jika mati harus dilewati tanpa dianggap gagal atau mengirim notifikasi kegagalan. README menjelaskan cara mengaktifkan dan menonaktifkan switch tersebut; pemicu manual tetap tersedia. Tegaskan bahwa runner GitHub-hosted tidak dapat mengakses `127.0.0.1` pada komputer pengguna; jika API tetap lokal, gunakan self-hosted runner yang dapat menjangkaunya atau konfigurasi endpoint aman yang dapat diakses runner. Pastikan panduan sesuai implementasi aktual dan tidak mencantumkan command atau fitur yang belum dibuat.
+8. Ada dokumentasi `scrapper/README.md` yang mencantumkan teknologi yang benar-benar digunakan serta panduan setup dan penggunaan: prasyarat, instalasi dependensi, konfigurasi Kilo AI Gateway, pengaturan array `channels` dan batas video per channel di `config.json`, command tiap tahap dan pipeline lengkap, lokasi output, resume, dan troubleshooting. Dokumentasi juga menjelaskan cara menjadwalkan pipeline dengan GitHub Actions, termasuk konfigurasi `schedule` (cron UTC) dan pemicu manual, opsional penyimpanan `KILO_API_KEY` sebagai GitHub Actions secret kalau memakai model berkey, izin minimum untuk menerbitkan perubahan `data.json`, serta cara memastikan runner dapat mengakses Kilo AI Gateway (layanan cloud, jadi runner GitHub-hosted cukup). Jadwal harus memiliki switch opt-in melalui GitHub Actions variable `SCRAPPER_SCHEDULE_ENABLED`, dengan kondisi default mati (variable tidak disetel atau bernilai `false`); jadwal hanya menjalankan scraper jika nilainya `true`, dan jika mati harus dilewati tanpa dianggap gagal atau mengirim notifikasi kegagalan. README menjelaskan cara mengaktifkan dan menonaktifkan switch tersebut; pemicu manual tetap tersedia. Tegaskan bahwa Kilo AI Gateway adalah layanan cloud sehingga runner GitHub-hosted dapat mengaksesnya; jika memakai local model server di `127.0.0.1`, gunakan self-hosted runner yang dapat menjangkaunya atau konfigurasi endpoint aman yang dapat diakses runner. Pastikan panduan sesuai implementasi aktual dan tidak mencantumkan command atau fitur yang belum dibuat.
     
 9. Lakukan pengujian menggunakan data sampel terlebih dahulu.
     
@@ -403,7 +403,7 @@ Pekerjaan dianggap selesai jika:
 11. Preflight menghentikan proses sebelum tahap apa pun berjalan saat prasyarat wajib tidak terpenuhi, dan output `data.json` yang ada tetap tidak berubah jika pipeline gagal sebelum build berhasil.
     
 
-Mulai dengan memeriksa project dan konfigurasi FreeLLM API lokal yang tersedia. Setelah itu implementasikan seluruh pipeline, jalankan pengujian, perbaiki error, dan laporkan file yang dibuat serta command untuk menjalankannya.
+Mulai dengan memeriksa project dan konfigurasi Kilo AI Gateway yang tersedia. Setelah itu implementasikan seluruh pipeline, jalankan pengujian, perbaiki error, dan laporkan file yang dibuat serta command untuk menjalankannya.
 
 ## 12. Catatan perubahan
 
@@ -416,10 +416,10 @@ Perubahan:
 - `scrapper/api_client.py`: nilai default `max_categories` menjadi `50`, dan default baru `max_videos_per_gallery` = `25` ditambahkan.
 - `scrapper/discover_categories.py`: default `max_categories` menjadi `50`, jadi AI diminta menggabungkan kategori sampai maksimal 50 item.
 - `scrapper/build_gallery.py`: membaca `max_videos_per_gallery` (default 25). Video di setiap gallery diurutkan berdasarkan ID, lalu hanya 25 video pertama yang dipakai. Ringkasan build menampilkan nilai batas ini.
-- `scrapper/local_categorize.py`: file baru, classifier kata kunci pengganti tahap discover + categorize saat FreeLLM API tidak tersedia.
+- `scrapper/local_categorize.py`: file baru, classifier kata kunci pengganti tahap discover + categorize saat Kilo AI Gateway tidak tersedia.
 - `scrapper/README.md`: contoh `config.json`, tabel field, dan petunjuk klasifikasi lokal diperbarui.
 
-Pengkategorian diulang tanpa FreeLLM API karena API lokal belum terpasang. File baru `scrapper/local_categorize.py` dipakai sebagai pengganti tahap discover + categorize: kategori ditentukan dari tema yang muncul pada judul dan video diklasifikasi dengan aturan kata kunci. Format output sama dengan tahap AI, jadi `build_gallery.py` tidak berubah.
+Pengkategorian diulang tanpa Kilo AI Gateway karena layanan cloud belum tersedia. File baru `scrapper/local_categorize.py` dipakai sebagai pengganti tahap discover + categorize: kategori ditentukan dari tema yang muncul pada judul dan video diklasifikasi dengan aturan kata kunci. Format output sama dengan tahap AI, jadi `build_gallery.py` tidak berubah.
 
 Hasil pengulangan:
 
@@ -435,4 +435,13 @@ python local_categorize.py   # pengganti discover + categorize saat API tidak ad
 python run.py build
 ```
 
-Jika FreeLLM API sudah tersedia, jalankan pipeline AI seperti biasa: `python run.py discover` lalu `python run.py categorize`, lalu `python run.py build`.
+Jika Kilo AI Gateway tersedia, jalankan pipeline AI seperti biasa: `python run.py discover` lalu `python run.py categorize`, lalu `python run.py build`. Jika tidak ada, jalankan `python local_categorize.py` lalu `python run.py build`.
+
+### 2026-12-15 — Pindah ke Kilo AI Gateway
+
+- `scrapper/config.json`: `base_url` menjadi `https://ai-gateway.kilo.ai/api/v1`, `model` menjadi `kilo-auto/free`, `api_key` kosong (keyless), `batch_size` menjadi 50 (mengurangi jumlah request dibatasi 200 jam/IP).
+- `scrapper/api_client.py`: fungsi `call_freellm` diganti `call_llm`; docstring dari FreeLLM ke Kilo AI Gateway.
+- `scrapper/categorize.py` dan `scrapper/discover_categories.py`: import/pemanggilan fungsi diubah.
+- `scrapper/run.py`: preflight mengizinkan keyless untuk Kilo Gateway; variabel lingkungan untuk model berkey adalah `KILO_API_KEY`.
+- `scrapper/README.md` dan `SETUP_SCRAPPER.md`: dokumentasi diubah; GitHub Actions memakai `ubuntu-latest` dan tidak lagi butuh secret `FREELLM_API_KEY`.
+- Catatan: Kilo AI Gateway layanan cloud, sehingga data judul video dikirim ke server Kilo. Untuk mode tanpa data eksternal, pakai `local_categorize.py`.

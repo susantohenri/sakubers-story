@@ -90,7 +90,7 @@ def _check_config() -> Tuple[List[str], Dict[str, Any] | None]:
     api = cfg.get("api", {}) if isinstance(cfg, dict) else {}
     base_url = str(api.get("base_url", "") or "")
     if not base_url:
-        problems.append("config.json: 'api.base_url' belum diisi (URL FreeLLM API lokal).")
+        problems.append("config.json: 'api.base_url' belum diisi (URL API AI, mis. Kilo Gateway).")
 
     return problems, cfg
 
@@ -99,12 +99,19 @@ def _check_api_key(cfg: Dict[str, Any] | None) -> List[str]:
     problems: List[str] = []
     if cfg is None:
         return problems
-    api_key = str((cfg.get("api", {}).get("api_key") or "")).strip()
-    if api_key == "${FREELLM_API_KEY}" or api_key == "":
-        if not os.environ.get("FREELLM_API_KEY"):
+    api = cfg.get("api", {}) if isinstance(cfg.get("api"), dict) else {}
+    api_key = str(api.get("api_key") or "").strip()
+    base_url = str(api.get("base_url") or "").strip().lower()
+    # Kilo Gateway's free kilo-auto/free model works without a key.
+    keyless_kilo = "ai-gateway.kilo.ai" in base_url
+    if api_key == "${KILO_API_KEY}" or api_key == "":
+        if keyless_kilo:
+            return problems
+        if not os.environ.get("KILO_API_KEY"):
             problems.append(
-                "Variabel lingkungan FREELLM_API_KEY belum disetel. "
-                "Contoh: set FREELLM_API_KEY=kunci-anda (Windows) / export FREELLM_API_KEY=... (Linux/Mac)"
+                "Variabel lingkungan KILO_API_KEY belum disetel. "
+                "Contoh: export KILO_API_KEY=kunci-anda (Linux/Mac) / set KILO_API_KEY=kunci-anda (Windows). "
+                "Jika memakai model kilo-auto/free yang keyless, biarkan api.api_key kosong."
             )
     return problems
 
@@ -138,7 +145,7 @@ def preflight(stage: str, cfg: Dict[str, Any] | None) -> List[str]:
     problems += _check_python_deps()
     prob_cfg, cfg = _check_config()
     problems += prob_cfg
-    # API key hanya diperlukan untuk tahap yang memanggil FreeLLM API.
+    # API key hanya diperlukan untuk tahap yang memanggil Kilo AI Gateway.
     if stage in ("discover", "categorize") and cfg:
         problems += _check_api_key(cfg)
     for rel in STAGE_PREREQ_FILES.get(stage, []):

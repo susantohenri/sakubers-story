@@ -1,6 +1,6 @@
 # Scrapper - YouTube Shorts Gallery Generator
 
-Pipeline Python untuk mengumpulkan YouTube Shorts dari channel yang ditentukan pengguna, menemukan kategori konten secara otomatis melalui FreeLLM API lokal, mengelompokkan video, dan menghasilkan `data.json` yang kompatibel dengan Android app **Sakubers Story** yang sudah ada.
+Pipeline Python untuk mengumpulkan YouTube Shorts dari channel yang ditentukan pengguna, menemukan kategori konten secara otomatis melalui Kilo AI Gateway, mengelompokkan video, dan menghasilkan `data.json` yang kompatibel dengan Android app **Sakubers Story** yang sudah ada.
 
 Semua kode scraper, konfigurasi, daftar channel, file kerja, dan log berada di folder `scrapper/`. Hasil akhir ditulis ke `data.json` di root project (di luar folder `scrapper/`).
 
@@ -8,15 +8,19 @@ Semua kode scraper, konfigurasi, daftar channel, file kerja, dan log berada di f
 
 - **Python 3** (diperlukan)
 - **yt-dlp** — mengambil metadata Shorts dari YouTube (hanya metadata, tidak mengunduh video/audio)
-- **requests** — mengirim permintaan ke FreeLLM API lokal
-- **FreeLLM API lokal** — seluruh proses AI (penemuan kategori dan klasifikasi). Tidak ada data yang dikirim ke layanan AI eksternal.
+- **requests** — mengirim permintaan ke Kilo AI Gateway
+- **Kilo AI Gateway** — seluruh proses AI (penemuan kategori dan klasifikasi) via model `kilo-auto/free`. Karena pilihan pengguna, judul video dikirim ke server Kilo (cloud); tidak ada layanan AI lain.
+
+## Status provider AI
+
+FreeLLM/FreeLLMAPI sudah **diganti** oleh Kilo AI Gateway, bukan ditambah. `config.json` hanya punya satu blok `api`, dan tidak ada logika fallback ke FreeLLM. Kalau Kilo tidak tersedia, fallback yang tersedia adalah `local_categorize.py` (classifier kata kunci, tanpa pemanggilan AI).
 
 ## Prasyarat
 
 - Python 3 terpasang (`python --version` / `py --version`)
 - Paket Python: `yt-dlp` dan `requests`
-- Akses ke FreeLLM API lokal yang bisa dihubungi runner (lihat bagian Konfigurasi FreeLLM API)
-- Variabel lingkungan `FREELLM_API_KEY` jika API memerlukan kunci
+- Akses internet ke Kilo AI Gateway (`https://ai-gateway.kilo.ai/api/v1`); model `kilo-auto/free` bisa dipakai tanpa API key
+- Kalau nanti memakai model/kendali berbayar yang membutuhkan kunci, set `KILO_API_KEY`
 
 ## Instalasi dependensi
 
@@ -46,13 +50,13 @@ Edit `scrapper/config.json`. Bagian yang wajib diisi sesuai lingkungan Anda:
   "max_videos_per_gallery": 25,
   "max_categories": 50,
   "api": {
-    "base_url": "http://127.0.0.1:31415/v1",
+    "base_url": "https://ai-gateway.kilo.ai/api/v1",
     "endpoint": "/chat/completions",
-    "model": "nama-model-anda",
-    "api_key": "${FREELLM_API_KEY}",
+    "model": "kilo-auto/free",
+    "api_key": "",
     "timeout_seconds": 60,
     "retries": 3,
-    "batch_size": 20
+    "batch_size": 50
   }
 }
 ```
@@ -64,17 +68,18 @@ Edit `scrapper/config.json`. Bagian yang wajib diisi sesuai lingkungan Anda:
 | `min_videos_per_gallery` | Jumlah minimum video agar gallery tidak dibuang (default 5). |
 | `max_videos_per_gallery` | Jumlah maksimum video di setiap gallery (default 25). Video dipilih dari ID yang sudah diurutkan. |
 | `max_categories` | Jumlah maksimum kategori final (default 50). |
-| `api.base_url` | Base URL FreeLLM API lokal Anda. |
+| `api.base_url` | Base URL Kilo AI Gateway (`https://ai-gateway.kilo.ai/api/v1`). |
 | `api.endpoint` | Endpoint API (misalnya `/chat/completions`). Kosongkan jika base_url sudah lengkap. |
-| `api.model` | Model yang digunakan. |
-| `api.api_key` | Gunakan `${FREELLM_API_KEY}`; kunci sebenarnya dibaca dari environment variable. Jangan commit kunci literal. |
+| `api.model` | Model yang digunakan; untuk setup ini `kilo-auto/free`. |
+| `api.api_key` | Kosong untuk `kilo-auto/free` yang keyless. Kalau memakai model berkey, isi `${KILO_API_KEY}` dan set environment variable `KILO_API_KEY`; jangan commit kunci literal. |
 | `api.timeout_seconds` | Timeout permintaan API (detik). |
 | `api.retries` | Jumlah retry saat gagal. |
 | `api.batch_size` | Ukuran batch judul per panggilan AI. |
 
 Catatan:
-- Simpan referensi `${FREELLM_API_KEY}` di config; kunci aktual dibaca dari environment variable dan **tidak boleh di-commit** atau disimpan dalam file `.env`.
-- Jika belum tahu endpoint/model yang tepat, isi `base_url` terlebih dahulu dan sesuaikan `endpoint`/`model` sesuai dokumentasi FreeLLM API lokal Anda.
+- `kilo-auto/free` adalah model router gratis milik Kilo; bisa dipakai tanpa kunci dengan batas 200 request/jam/IP. Kalau butuh model lain yang berkey, ganti `api.model` dan set `api.api_key` ke `${KILO_API_KEY}` plus environment variable tersebut.
+- Jangan commit kunci literal atau file `.env` yang berisi kunci. Referensi `${KILO_API_KEY}` boleh ada di config; kunci aktual hanya di environment.
+- Data judul video dikirim ke Kilo AI Gateway (cloud) sesuai pilihan pengguna. Jangan masukkan data yang tidak boleh keluar dari mesin ini; untuk mode sepenuhnya lokal, gunakan `local_categorize.py`.
 - Folder `scrapper/logs/` dan `scrapper/.env` sudah dimasukkan `.gitignore` (jangan commit log / secret).
 
 ## Menjalankan pipeline
@@ -100,9 +105,9 @@ python run.py all
 
 Setiap tahap bisa dijalankan secara terpisah untuk debugging dan resume.
 
-### Tanpa FreeLLM API (klasifikasi lokal)
+### Tanpa Kilo AI Gateway (fallback lokal)
 
-Jika FreeLLM API lokal belum tersedia, tahap discover + categorize bisa diganti dengan classifier kata kunci:
+Jika Kilo AI Gateway tidak tersedia (mis. tidak ada internet), tahap discover + categorize bisa diganti dengan classifier kata kunci:
 
 ```bash
 python local_categorize.py   # menulis categories.json dan classified.json
@@ -126,11 +131,19 @@ python run.py build
 
 ## Resume
 
-Pipeline mendukung resume:
-- **collect**: channel yang sudah berhasil dikumpulkan tidak diulang (disimpan di `candidates.json` → `collected_channels`). Proses dilanjutkan dari channel yang belum terselesaikan; progres tersimpan setelah setiap channel.
-- **categorize**: video yang sudah diklasifikasi tidak diulang (disimpan di `classified.json`). Progres tersimpan setelah setiap batch.
+Resume adalah per tahap, bukan otomatis untuk `run.py all`:
 
-Jika proses terputus di tengah jalan, jalankan kembali command yang sama; ia akan melanjutkan dari tempat berhenti.
+| Tahap | Unit resume | Yang dilewati | Yang dihitung ulang |
+|-------|-------------|---------------|---------------------|
+| `collect` | channel | channel sudah ada di `collected_channels` | channel belum/gagal; video baru di channel yang sudah selesai tidak diambil |
+| `discover` | tidak ada | - | semua judul di `candidates.json`; `categories.json` ditimpa |
+| `categorize` | video | video yang ID-nya ada di `classified.json` | video belum terklasifikasi |
+| `build` | tidak ada | - | dibangun ulang dari `candidates.json` + `categories.json` + `classified.json` |
+
+- `run.py all` adalah orchestrator, bukan resume di tengah: ia menjalankan `collect` (resume per channel), lalu `discover` (hitung ulang), baru `categorize` (resume per video).
+- Untuk melanjutkan di tengah, jalankan tahapnya sendiri, misalnya `run.py categorize` lalu `run.py build`.
+- Kalau `categories.json` dihasilkan ulang dengan kategori baru, pindahkan/balik `classified.json` dulu (mis. `mv classified.json classified.json.bak`) agar video lama tidak dipakai dengan ID kategori lama.
+- Kalau channel dihapus dari config, hapus juga entri error/last-known-nya agar ringkasan tidak menampilkan fail lama.
 
 ## Troubleshooting
 
@@ -138,10 +151,10 @@ Jika proses terputus di tengah jalan, jalankan kembali command yang sama; ia aka
 |---------|---------------------------|
 | `yt-dlp tidak terpasang` | Jalankan `pip install -r requirements.txt` |
 | `config.json tidak ditemukan` | Pastikan berada di folder `scrapper/` dan `config.json` ada |
-| `FREELLM_API_KEY belum disetel` | Set variabel lingkungan `FREELLM_API_KEY` sebelum menjalankan |
+| `KILO_API_KEY belum disetel` | Kalau `api.api_key` bukan kosong dan bukan `${KILO_API_KEY}`, set environment variable `KILO_API_KEY`. Untuk `kilo-auto/free` keyless, biarkan `api.api_key` kosong. |
 | Channel gagal di-resolusi | Nama channel ambigu atau tidak ditemukan; periksa ejaan / gunakan handle `@...` atau URL channel |
 | 0 video terkumpul | Periksa koneksi internet, apakah channel benar-benar ada dan memiliki Shorts, serta batas `max_videos_per_channel` |
-| 0 kategori / 0 klasifikasi | Pastikan FreeLLM API lokal dapat diakses, `base_url`/`endpoint`/`model` benar, dan `FREELLM_API_KEY` benar. Jika API belum ada, jalankan `python local_categorize.py` |
+| 0 kategori / 0 klasifikasi | Pastikan internet dapat mengakses `https://ai-gateway.kilo.ai/api/v1`, `base_url`/`endpoint`/`model` benar (`kilo-auto/free`), dan limit 200 request/jam/IP belum penuh. Jika API tidak tersedia, jalankan `python local_categorize.py` |
 | `data.json` tidak berubah | Pipeline gagal sebelum tahap build berhasil (lihat pesan error); data.json lama tetap utuh |
 
 ## Penjadwalan dengan GitHub Actions
@@ -159,7 +172,7 @@ on:
 
 jobs:
   scrap:
-    runs-on: self-hosted    # WAJIB self-hosted jika FreeLLM API lokal (lihat di bawah)
+    runs-on: ubuntu-latest    # Kilo Gateway adalah layanan cloud; runner GitHub-hosted cukup
     if: ${{ vars.SCRAPPER_SCHEDULE_ENABLED == 'true' }}
     steps:
       - uses: actions/checkout@v4
@@ -170,8 +183,9 @@ jobs:
       - name: Install dependencies
         run: pip install -r scrapper/requirements.txt
       - name: Run scrapper pipeline
-        env:
-          FREELLM_API_KEY: ${{ secrets.FREELLM_API_KEY }}
+        # kilo-auto/free keyless, jadi tidak perlu secret.
+        # Kalau memakai model berkey, simpan KILO_API_KEY sebagai secret
+        # dan tambahkan: env: KILO_API_KEY: ${{ secrets.KILO_API_KEY }}
         run: cd scrapper && python run.py all
 ```
 
@@ -182,11 +196,11 @@ jobs:
 - Pemicu manual (`workflow_dispatch`) tetap tersedia kapan saja, tanpa memerlukan variabel ini.
 - Mengaktifkan: atur variable repository `SCRAPPER_SCHEDULE_ENABLED` = `true`. Menonaktifkan: hapus variabel atau atur selain `true`.
 
-### Penting: runner dan akses FreeLLM API
+### Penting: runner dan akses Kilo AI Gateway
 
-- Runner **GitHub-hosted tidak dapat mengakses `127.0.0.1` atau `localhost` pada komputer Anda.** Jika FreeLLM API tetap berjalan lokal di komputer Anda, gunakan **self-hosted runner** yang dapat menjangkau endpoint API tersebut.
-- Atau, konfigurasikan `api.base_url` dengan endpoint yang dapat diakses runner (bukan `127.0.0.1`).
-- Simpan `FREELLM_API_KEY` sebagai **GitHub Actions secret** (Settings → Secrets and variables → Actions → New repository secret), bukan dalam berkas workflow.
+- Kilo AI Gateway adalah layanan publik HTTPS (`https://ai-gateway.kilo.ai/api/v1`), jadi runner **GitHub-hosted** dapat mengaksesnya; tidak perlu self-hosted untuk setup ini.
+- Kalau nanti mengganti ke local model server di komputer Anda (`127.0.0.1`), runner GitHub-hosted tidak bisa menjangkanya; gunakan **self-hosted runner** atau endpoint aman yang dapat diakses runner.
+- Simpan `KILO_API_KEY` sebagai **GitHub Actions secret** hanya jika memakai model/kendali yang berkey. Model `kilo-auto/free` keyless tidak perlu secret. Jangan taruh kunci di berkas workflow.
 
 ### Izin minimum untuk menerbitkan perubahan `data.json`
 
@@ -219,5 +233,5 @@ File hasil proses yang belum tersedia dibuat otomatis saat pipeline dijalankan. 
 
 - Tidak ada daftar channel atau niche yang di-hardcode; semua channel diproses dari array `channels` pada `config.json`.
 - Tidak ada kurasi atau klasifikasi manual; semua kategori ditemukan secara otomatis dari judul video yang dikumpulkan.
-- Data dikirim hanya ke FreeLLM API lokal yang dikonfigurasi; tidak ke layanan AI eksternal.
+- Data judul video dikirim ke Kilo AI Gateway (cloud) yang dikonfigurasi; tidak ke layanan AI lain.
 - `data.json` di root project ditimpa hanya setelah build akhir berhasil divalidasi; jika pipeline gagal sebelum build, `data.json` yang ada tetap tidak berubah.

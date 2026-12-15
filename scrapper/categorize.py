@@ -1,6 +1,6 @@
 """Tahap 3: Klasifikasi video.
 
-Membaca candidates.json + categories.json, mengirim judul video ke FreeLLM API
+Membaca candidates.json + categories.json, mengirim judul video ke Kilo AI Gateway
 dalam batch, meminta AI menentukan kategori relevan untuk setiap video.
 Satu video boleh masuk ke beberapa kategori. Tidak memaksa kategori, tidak
 membuat kategori baru, menggunakan ID video sebagai identitas, dan memvalidasi
@@ -17,7 +17,7 @@ import sys
 import logging
 from typing import Any, Dict, List, Set, Tuple
 
-from api_client import load_config, call_freellm
+from api_client import load_config, call_llm
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 CANDIDATES_PATH = os.path.join(ROOT_DIR, "candidates.json")
@@ -157,7 +157,7 @@ def run_categorize() -> int:
     for b in range(total_batches):
         batch = to_classify[b * batch_size:(b + 1) * batch_size]
         prompt = _categorize_prompt(categories, batch)
-        result = call_freellm(cfg, prompt, expect_json=True)
+        result = call_llm(cfg, prompt, expect_json=True)
         batch_result = _validate_batch_result(result, valid_cat_ids, [v["id"] for v in batch])
 
         # Merge into classified (resume-safe)

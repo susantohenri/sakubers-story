@@ -34,9 +34,7 @@
     "https://www.youtube.com/channel/UCdoC3SEUEpNg0H2at3E4dKQ/shorts",
     "https://www.youtube.com/channel/UCxDitCVPirAIWwVbCiJwH5Q/shorts"
   ],
-  "errors": {
-    "https://www.youtube.com/channel/UCqNL_1-q9CDAFrfcNhR3PTg/shorts": "Tidak ada data yang dikembalikan yt-dlp"
-  },
+  "errors": {},
   "videos": [
     {
       "id": "--0dbd0__pw",
@@ -28026,14 +28024,14 @@
     }
   ],
   "summary": {
-    "total_input_channels": 33,
+    "total_input_channels": 32,
     "invalid_items": 0,
     "empty_items": 0,
     "unresolved_channels": 0,
     "duplicate_channels_skipped": 0,
-    "unique_channels": 1,
+    "unique_channels": 0,
     "already_collected": 32,
-    "channels_processed_this_run": 1,
+    "channels_processed_this_run": 0,
     "total_videos": 3998,
     "new_videos_this_run": 0,
     "duplicates_removed": 0

@@ -1,197 +1,152 @@
 [
   {
-    "id": "cinta-dan-pacaran",
-    "title": "Cinta dan Pacaran",
-    "description": "Hubungan romantis, gebetan, jadian, dan patah hati"
+    "id": "sakura-school-simulator-drama",
+    "title": "Drama & Roleplay Sakura School Simulator",
+    "description": "Cerita dramatis, roleplay, dan konflik remaja dalam gameplay Sakura School Simulator."
   },
   {
-    "id": "cinta-segitiga",
-    "title": "Cinta Segitiga",
-    "description": "Konflik hubungan dengan orang ketiga atau perselingkuhan"
+    "id": "sakura-school-simulator-romance",
+    "title": "Romansa & Hubungan Sakura School Simulator",
+    "description": "Cerita cinta, pacaran, pengkhianatan, dan drama pasangan antar karakter dalam SSS."
   },
   {
-    "id": "keluarga",
-    "title": "Keluarga",
-    "description": "Cerita tentang orang tua, saudara, dan kehidupan keluarga"
+    "id": "sakura-school-simulator-comedy",
+    "title": "Komedi & Meme Sakura School Simulator",
+    "description": "Konten lucu, parodi, situasi konyol, dan format meme dari gameplay SSS."
   },
   {
-    "id": "broken-home",
-    "title": "Broken Home",
-    "description": "Keluarga yang berantakan, perceraian, dan anak yang terlantar"
+    "id": "sakura-school-simulator-horror",
+    "title": "Horor & Misteri Sakura School Simulator",
+    "description": "Cerita hantu, zombie, misteri, dan situasi menakutkan dalam simulasi sekolah Sakura."
   },
   {
-    "id": "hantu-dan-horor",
-    "title": "Hantu dan Horor",
-    "description": "Cerita hantu, makhluk halus, dan adegan seram"
+    "id": "sakura-school-simulator-family",
+    "title": "Keluarga & Hubungan Anak-Orang Tua SSS",
+    "description": "Cerita tentang ibu, bapak, anak, saudara, dan dinamika keluarga dalam game SSS."
   },
   {
-    "id": "pembullyan",
-    "title": "Pembullyan",
-    "description": "Perundungan di sekolah dan korban yang direndahkan"
+    "id": "sakura-school-simulator-gameplay",
+    "title": "Gameplay Umum Sakura School Simulator",
+    "description": "Momen gameplay, aktivitas sekolah, dan simulasi kehidupan tanpa narasi drama tebal."
   },
   {
-    "id": "balas-dendam",
-    "title": "Balas Dendam",
-    "description": "Tokoh yang membalas perlakuan buruk orang lain"
+    "id": "sakura-school-simulator-characters",
+    "title": "Karakter Favorit Sakura School Simulator",
+    "description": "Konten yang berfokus pada karakter spesifik seperti Yuta, Mio, Yoga, dan Haena."
   },
   {
-    "id": "pertemanan",
-    "title": "Pertemanan",
-    "description": "Persahabatan, teman baik, dan teman palsu"
+    "id": "gacha-club-life",
+    "title": "Gacha Club & Gacha Life",
+    "description": "Animasi, cerita pendek, dan edit menggunakan karakter Gacha Club atau Gacha Life."
   },
   {
-    "id": "sekolah",
+    "id": "gacha-edit-animation",
+    "title": "Edit & Animasi Gacha",
+    "description": "Video edit, tweening, Alight Motion, dan animasi karakter Gacha dengan efek visual."
+  },
+  {
+    "id": "comedy-meme-parody",
+    "title": "Komedi, Meme & Parodi",
+    "description": "Konten lucu, parodi, format meme viral, reaksi, dan hiburan ringan umum."
+  },
+  {
+    "id": "horror-supernatural",
+    "title": "Horor & Supranatural",
+    "description": "Cerita hantu, zombie, misteri, kutukan, dan fenomena gaib dalam simulasi."
+  },
+  {
+    "id": "romance-relationship",
+    "title": "Romansa & Hubungan",
+    "description": "Cerita cinta, pacaran, segitiga cinta, dan drama hubungan antar karakter umum."
+  },
+  {
+    "id": "family-drama",
+    "title": "Drama Keluarga & Emosional",
+    "description": "Konflik orang tua dan anak, saudara, kehilangan, serta cerita menyentuh dan empati."
+  },
+  {
+    "id": "school-life",
     "title": "Kehidupan Sekolah",
-    "description": "Suasana sekolah, kelas, murid, dan kegiatan belajar"
+    "description": "Aktivitas siswa, ujian, kelas, interaksi teman sekelas, dan kehidupan sekolah umum."
   },
   {
-    "id": "guru",
-    "title": "Guru dan Murid",
-    "description": "Hubungan guru dengan murid di sekolah"
+    "id": "islamic-ramadan",
+    "title": "Agama & Ramadan",
+    "description": "Konten dengan nuansa Islam, puasa, doa, nilai spiritual, dan momen keagamaan."
   },
   {
-    "id": "murid-pindahan",
-    "title": "Murid Pindahan",
-    "description": "Murid baru yang datang ke sekolah"
+    "id": "viral-trends-challenges",
+    "title": "Tren & Tantangan Viral",
+    "description": "Konten yang mengikuti sound viral, tantangan media sosial, hashtag, dan FYP."
   },
   {
-    "id": "kaya-vs-miskin",
-    "title": "Kaya vs Miskin",
-    "description": "Perbedaan hidup orang kaya dan orang miskin"
+    "id": "upin-ipin",
+    "title": "Upin & Ipin",
+    "description": "Konten yang menampilkan karakter animasi Upin Ipin dan serial terkait."
   },
   {
-    "id": "penampilan",
-    "title": "Penampilan dan Gaya",
-    "description": "Baju, dandanan, dan penampilan sehari-hari"
+    "id": "roblox-content",
+    "title": "Konten Roblox",
+    "description": "Gameplay, animasi, dan meme berbasis game Roblox."
   },
   {
-    "id": "kecelakaan",
-    "title": "Kecelakaan",
-    "description": "Tabrakan, tertabrak, dan kejadian berbahaya"
+    "id": "k-pop-anime",
+    "title": "K-pop & Anime",
+    "description": "Konten terkait musik K-pop, referensi anime, cosplay, dan franchise populer."
   },
   {
-    "id": "kematian",
-    "title": "Kematian dan Duka",
-    "description": "Tokoh yang meninggal dan suasana berkabung"
+    "id": "social-awareness",
+    "title": "Isu Sosial & Kemanusiaan",
+    "description": "Konten yang mengangkat isu sosial, solidaritas, dan kampanye kesadaran melalui hashtag."
   },
   {
-    "id": "cerita-sedih",
-    "title": "Cerita Sedih",
-    "description": "Adegan menyedihkan dan tangisan"
+    "id": "milestone-channel",
+    "title": "Milestone & Interaksi Channel",
+    "description": "Perayaan pencapaian subscriber, ucapan terima kasih, dan pengumuman terkait channel."
   },
   {
-    "id": "komedi",
-    "title": "Komedi dan Lelucon",
-    "description": "Adegan lucu, lawakan, dan parodi"
+    "id": "pets-animals",
+    "title": "Hewan Peliharaan & Binatang",
+    "description": "Konten tentang kucing, hewan peliharaan, dan binatang dalam simulasi atau nyata."
   },
   {
-    "id": "prank",
-    "title": "Prank",
-    "description": "Lelucon yang menjebak orang lain"
+    "id": "fashion-beauty",
+    "title": "Fashion & Kecantikan",
+    "description": "Tutorial rambut, wig, gaya fashion, dan konten seputar penampilan."
   },
   {
-    "id": "trend-dan-tantangan",
-    "title": "Trend dan Tantangan",
-    "description": "Mengikuti trend, challenge, dan konten viral"
+    "id": "education-exams",
+    "title": "Pendidikan & Ujian",
+    "description": "Konten seputar ujian akhir, motivasi akademis, dan aktivitas belajar di sekolah."
   },
   {
-    "id": "dance",
-    "title": "Dance",
-    "description": "Gerakan dansa dan joget mengikuti musik"
+    "id": "action-crime-police",
+    "title": "Aksi, Kriminal & Polisi",
+    "description": "Adegan penangkapan, preman, pencurian, pertarungan, dan situasi aksi dalam game."
   },
   {
-    "id": "musik",
-    "title": "Musik dan Nyanyi",
-    "description": "Menyanyi, memutar musik, dan suara"
+    "id": "fantasy-magic",
+    "title": "Fantasi & Magi",
+    "description": "Kekuatan sihir, makhluk fantasi, transformasi, dan elemen ajaib dalam cerita."
   },
   {
-    "id": "gacha",
-    "title": "Gacha Club",
-    "description": "Konten Gacha Club dan Gacha Life"
+    "id": "pregnancy-baby",
+    "title": "Kehamilan & Bayi",
+    "description": "Cerita kehamilan, bayi, adopsi anak, dan kehidupan anak kecil dalam simulasi."
   },
   {
-    "id": "edit-dan-transisi",
-    "title": "Edit dan Transisi",
-    "description": "Video edit, transisi, dan efek visual"
+    "id": "professions-roles",
+    "title": "Profesi & Peran Sosial",
+    "description": "Pekerjaan seperti polisi, CEO, dokter, dan peran sosial dalam drama simulasi."
   },
   {
-    "id": "rumah-tangga",
-    "title": "Rumah Tangga",
-    "description": "Kehidupan suami istri dan masalah rumah tangga"
+    "id": "food-culinary",
+    "title": "Makanan & Kuliner",
+    "description": "Video tentang makanan, resep, tantangan makan, dan ulasan kuliner."
   },
   {
-    "id": "kehamilan-dan-bayi",
-    "title": "Kehamilan dan Bayi",
-    "description": "Kehamilan, kelahiran, dan bayi"
-  },
-  {
-    "id": "sakit-dan-rumah-sakit",
-    "title": "Sakit dan Rumah Sakit",
-    "description": "Tokoh sakit, dirawat, atau ke rumah sakit"
-  },
-  {
-    "id": "polisi-dan-penjahat",
-    "title": "Polisi dan Penjahat",
-    "description": "Aksi polisi, pencuri, dan kejahatan"
-  },
-  {
-    "id": "kendaraan",
-    "title": "Kendaraan",
-    "description": "Motor, mobil, dan perjalanan"
-  },
-  {
-    "id": "kuliner",
-    "title": "Kuliner",
-    "description": "Makanan, jajanan, dan kegiatan makan"
-  },
-  {
-    "id": "binatang",
-    "title": "Binatang",
-    "description": "Hewan peliharaan dan binatang di sekitar"
-  },
-  {
-    "id": "liburan",
-    "title": "Liburan",
-    "description": "Jalan-jalan, pantai, dan waktu libur"
-  },
-  {
-    "id": "ulang-tahun",
-    "title": "Ulang Tahun",
-    "description": "Pesta ulang tahun dan hadiah"
-  },
-  {
-    "id": "ramadhan",
-    "title": "Ramadhan dan Lebaran",
-    "description": "Puasa, Ramadhan, dan Idul Fitri"
-  },
-  {
-    "id": "religi-dan-nasihat",
-    "title": "Religi dan Nasihat",
-    "description": "Pesan agama, nasihat hidup, dan motivasi"
-  },
-  {
-    "id": "bisnis-dan-jualan",
-    "title": "Bisnis dan Jualan",
-    "description": "Berjualan, toko, dan kegiatan usaha"
-  },
-  {
-    "id": "misteri",
-    "title": "Misteri",
-    "description": "Kejadian aneh yang penuh teka-teki"
-  },
-  {
-    "id": "persaingan",
-    "title": "Persaingan",
-    "description": "Lomba, kompetisi, dan adu kemampuan"
-  },
-  {
-    "id": "perampasan",
-    "title": "Perampasan",
-    "description": "Barang dirampas atau diambil orang lain"
-  },
-  {
-    "id": "berkelahi",
-    "title": "Berkelahi",
-    "description": "Perkelahian dan konflik fisik"
+    "id": "other-misc",
+    "title": "Lainnya & Acak",
+    "description": "Konten bervariasi yang tidak termasuk kategori utama, termasuk judul umum dan random."
   }
 ]
