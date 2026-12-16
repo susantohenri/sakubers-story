@@ -24,11 +24,11 @@ Ketentuan:
 - Setiap kategori = satu gallery.
 - Satu video boleh muncul di beberapa gallery.
 - Thumbnail gallery diambil dari video pertama dalam gallery.
-- Video tanpa kategori tidak dimasukkan.
 - Hapus gallery yang terlalu sedikit isi (min_videos_per_gallery, default 5).
 - Batasi jumlah video per gallery (max_videos_per_gallery, default 25).
-- Batasi jumlah kategori final (max_categories, default 50).
-- Urutkan video secara konsisten.
+- Video kandidat yang belum terwakili di gallery mana pun dimasukkan ke
+  gallery cadangan "Random - Season 1", "Random - Season 2", dst.
+- Urutkan video dan gallery secara konsisten.
 - Timpa ../data.json saat build berhasil.
 """
 
@@ -128,20 +128,25 @@ def run_build() -> int:
 
     min_per_gallery = 5
     max_per_gallery = 25
-    max_categories = 50
     if cfg:
         min_per_gallery = int(cfg.get("min_videos_per_gallery", 5) or 5)
         max_per_gallery = int(cfg.get("max_videos_per_gallery", 25) or 25)
-        max_categories = int(cfg.get("max_categories", 50) or 50)
-
-    # Limit categories to max_categories (keep order from categories.json).
-    limited_categories = categories[:max_categories]
 
     galleries: List[Dict[str, Any]] = []
     total_gallery_videos = 0
     discarded_galleries = 0
+    used_ids: Set[str] = set()
 
-    for cat in limited_categories:
+    def _video_entry(vid: str) -> Dict[str, Any]:
+        v = video_by_id[vid]
+        return {
+            "id": vid,
+            "title": str(v.get("title", "") or ""),
+            "youtubeUrl": str(v.get("url", "") or f"https://www.youtube.com/watch?v={vid}"),
+            "durationSeconds": int(v.get("duration_seconds", 0) or 0),
+        }
+
+    for cat in categories:
         if not isinstance(cat, dict):
             continue
         cat_id = cat.get("id")
@@ -162,15 +167,7 @@ def run_build() -> int:
             if vid in seen or vid not in video_by_id:
                 continue
             seen.add(vid)
-            v = video_by_id[vid]
-            gallery_videos.append(
-                {
-                    "id": vid,
-                    "title": str(v.get("title", "") or ""),
-                    "youtubeUrl": str(v.get("url", "") or f"https://www.youtube.com/watch?v={vid}"),
-                    "durationSeconds": int(v.get("duration_seconds", 0) or 0),
-                }
-            )
+            gallery_videos.append(_video_entry(vid))
 
         # Sort consistently by video id, then keep only the first max_per_gallery
         gallery_videos.sort(key=lambda v: v["id"])
@@ -194,7 +191,38 @@ def run_build() -> int:
                 "videos": gallery_videos,
             }
         )
+        used_ids.add(str(cat_id))
         total_gallery_videos += len(gallery_videos)
+
+    # Kumpulkan kandidat unik yang belum terwakili, urutkan secara deterministik.
+    represented_ids: Set[str] = {
+        video["id"]
+        for gallery in galleries
+        for video in gallery["videos"]
+    }
+    missing_ids = sorted(set(video_by_id) - represented_ids)
+
+    season_size = max_per_gallery if max_per_gallery > 0 else len(missing_ids)
+    season_no = 0
+    for start in range(0, len(missing_ids), season_size or 1):
+        season_no += 1
+        season_ids = missing_ids[start:start + season_size]
+        season_videos = [_video_entry(vid) for vid in season_ids]
+        gallery_id = f"random-season-{season_no}"
+        suffix = 2
+        while gallery_id in used_ids:
+            gallery_id = f"random-season-{season_no}-{suffix}"
+            suffix += 1
+        used_ids.add(gallery_id)
+        galleries.append(
+            {
+                "id": gallery_id,
+                "title": f"Random - Season {season_no}",
+                "thumbnail": _thumbnail(season_videos[0]["id"]) if season_videos else "",
+                "videos": season_videos,
+            }
+        )
+        total_gallery_videos += len(season_videos)
 
     # Sort galleries by id for consistent output
     galleries.sort(key=lambda g: g["id"])
@@ -211,7 +239,6 @@ def run_build() -> int:
     print("RINGKASAN PEMBANGUNAN GALERI (build)")
     print("=" * 60)
     print(f"Total kategori tersedia     : {len(categories)}")
-    print(f"Maks kategori (config)      : {max_categories}")
     print(f"Gallery dihasilkan          : {len(galleries)}")
     print(f"Gallery dibuang (< min vid) : {discarded_galleries}")
     print(f"Min video per gallery       : {min_per_gallery}")

@@ -26,7 +26,6 @@ DEFAULTS = {
     "max_videos_per_channel": 250,
     "min_videos_per_gallery": 5,
     "max_videos_per_gallery": 25,
-    "max_categories": 50,
     "api": {
         "base_url": "",
         "endpoint": "",

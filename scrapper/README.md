@@ -48,7 +48,6 @@ Edit `scrapper/config.json`. Bagian yang wajib diisi sesuai lingkungan Anda:
   "max_videos_per_channel": 250,
   "min_videos_per_gallery": 5,
   "max_videos_per_gallery": 25,
-  "max_categories": 50,
   "api": {
     "base_url": "https://ai-gateway.kilo.ai/api/v1",
     "endpoint": "/chat/completions",
@@ -67,7 +66,6 @@ Edit `scrapper/config.json`. Bagian yang wajib diisi sesuai lingkungan Anda:
 | `max_videos_per_channel` | Batas Shorts per channel (default 250). Harus bilangan bulat positif jika diisi. |
 | `min_videos_per_gallery` | Jumlah minimum video agar gallery tidak dibuang (default 5). |
 | `max_videos_per_gallery` | Jumlah maksimum video di setiap gallery (default 25). Video dipilih dari ID yang sudah diurutkan. |
-| `max_categories` | Jumlah maksimum kategori final (default 50). |
 | `api.base_url` | Base URL Kilo AI Gateway (`https://ai-gateway.kilo.ai/api/v1`). |
 | `api.endpoint` | Endpoint API (misalnya `/chat/completions`). Kosongkan jika base_url sudah lengkap. |
 | `api.model` | Model yang digunakan; untuk setup ini `kilo-auto/free`. |
@@ -114,7 +112,9 @@ python local_categorize.py   # menulis categories.json dan classified.json
 python run.py build
 ```
 
-`local_categorize.py` memakai daftar kategori internal yang mengikuti tema pada judul video, lalu mencocokkan kata kunci di setiap judul. Satu video boleh masuk beberapa kategori. Batas `max_categories` dan `min_videos_per_gallery` tetap dipakai. Hasilnya sama formatnya dengan tahap AI, jadi `python run.py build` langsung bisa dijalankan setelahnya.
+`local_categorize.py` memakai daftar kategori internal yang mengikuti tema pada judul video, lalu mencocokkan kata kunci di setiap judul. Satu video boleh masuk beberapa kategori. Tidak ada batas jumlah kategori; `min_videos_per_gallery` tetap dipakai. Hasilnya sama formatnya dengan tahap AI, jadi `python run.py build` langsung bisa dijalankan setelahnya.
+
+Video kandidat yang belum terwakili di gallery kategori mana pun (tanpa kategori, kategori dibuang/di luar daftar, atau terpotong batas `max_videos_per_gallery`) dimasukkan ke gallery cadangan berurutan `Random - Season 1`, `Random - Season 2`, dan seterusnya, diurutkan berdasarkan ID video dan dibagi sesuai `max_videos_per_gallery`.
 
 ## Lokasi output
 

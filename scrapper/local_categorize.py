@@ -1,8 +1,8 @@
 """Pengganti AI lokal: penemuan kategori dan klasifikasi tanpa Kilo AI Gateway.
 
 Dipakai saat Kilo AI Gateway tidak tersedia. Skrip ini:
-1. Menentukan daftar kategori (maksimal `max_categories`, default 50) berdasarkan
-   tema yang benar-benar muncul di judul video kandidat.
+1. Menentukan daftar kategori berdasarkan tema yang benar-benar muncul di judul
+   video kandidat (tanpa batas jumlah kategori).
 2. Mengklasifikasi setiap video memakai aturan kata kunci pada judul.
 3. Menulis categories.json dan classified.json dengan format yang sama seperti
    tahap discover + categorize, jadi build_gallery.py tetap bisa dipakai.
@@ -174,7 +174,6 @@ def save_json(path: str, data) -> None:
 
 def run_local_categorize() -> int:
     cfg = load_config()
-    max_categories = int(cfg.get("max_categories", 50) or 50)
 
     videos = load_videos()
     if not videos:
@@ -199,7 +198,6 @@ def run_local_categorize() -> int:
         for cid, title, desc, _ in COMPILED
         if counts[cid] >= min_per_gallery
     ]
-    categories = categories[:max_categories]
     kept_ids = {c["id"] for c in categories}
 
     # Buang kategori yang tidak lolos filter.
@@ -216,7 +214,7 @@ def run_local_categorize() -> int:
     print("RINGKASAN KLASIFIKASI LOKAL (local_categorize)")
     print("=" * 60)
     print(f"Total video kandidat        : {len(videos)}")
-    print(f"Kategori ditulis            : {len(categories)} (maks {max_categories})")
+    print(f"Kategori ditulis            : {len(categories)}")
     print(f"Video punya kategori        : {len(filtered)}")
     print(f"Video tanpa kategori        : {len(videos) - len(filtered)}")
     for c in categories:

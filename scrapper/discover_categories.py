@@ -84,7 +84,7 @@ def _batch_prompt(titles: List[str], start_no: int) -> str:
     )
 
 
-def _merge_prompt(categories: List[Dict[str, str]], max_categories: int) -> str:
+def _merge_prompt(categories: List[Dict[str, str]]) -> str:
     cat_list = "\n".join(
         f"- {c.get('id')}: {c.get('title')} ({c.get('description')})"
         for c in categories
@@ -93,7 +93,6 @@ def _merge_prompt(categories: List[Dict[str, str]], max_categories: int) -> str:
         "Berikut adalah daftar kategori konten yang ditemukan dari beberapa batch judul video. "
         "Gabungkan kategori yang duplikat atau terlalu mirip menjadi satu kategori yang representatif. "
         "Buat ID yang unik, lowercase, kebab-case. Berikan judul dan deskripsi singkat.\n\n"
-        f"Batasi jumlah kategori final maksimal {max_categories} item (prioritaskan yang paling relevan/berjumlah).\n\n"
         "Kembalikan HANYA JSON array, tanpa teks lain. Setiap item:\n"
         "  {\"id\": \"kebab-case-lowercase\", \"title\": \"Judul Kategori\", \"description\": \"deskripsi singkat\"}\n\n"
         "Kategori saat ini:\n" + cat_list
@@ -103,7 +102,6 @@ def _merge_prompt(categories: List[Dict[str, str]], max_categories: int) -> str:
 def run_discover() -> int:
     cfg = load_config()
     batch_size = int(cfg.get("api", {}).get("batch_size", 50) or 50)
-    max_categories = int(cfg.get("max_categories", 50) or 50)
 
     videos = load_candidates()
     if not videos:
@@ -151,8 +149,8 @@ def run_discover() -> int:
         return 1
 
     # --- Gabungkan duplikat / similiar ---
-    logger.info("Menggabung %d kategori menjadi maksimal %d...", len(all_categories), max_categories)
-    merged_prompt = _merge_prompt(all_categories, max_categories)
+    logger.info("Menggabung %d kategori...", len(all_categories))
+    merged_prompt = _merge_prompt(all_categories)
     final_result = call_llm(cfg, merged_prompt, expect_json=True)
     final_categories: List[Dict[str, str]] = []
     if isinstance(final_result, list):
@@ -171,7 +169,7 @@ def run_discover() -> int:
     logger.info("Merge selesai: %d kategori | elapsed %ds",
                 len(final_categories), int(time.time() - started))
 
-    # Pastikan ID unik dan batasi jumlah.
+    # Pastikan ID unik.
     seen: set = set()
     uniq: List[Dict[str, str]] = []
     for cat in final_categories:
@@ -183,9 +181,6 @@ def run_discover() -> int:
             continue
         seen.add(cid)
         uniq.append(cat)
-
-    if len(uniq) > max_categories:
-        uniq = uniq[:max_categories]
 
     save_categories(uniq)
 

@@ -4,7 +4,7 @@
 **App:** Sakubers Story — Cerita Pendek Anak Sekolah  
 **Play Store:** https://play.google.com/store/apps/details?id=com.henrisusanto.creativeislandhub  
 **Sumber keyword:** `keywords/KEYWORDS_PROVEN.md` (4.890 kunci unik dari Play Store autocomplete)  
-**Data konten:** `data.json` (39 gallery, 837 video, diperbarui 2026-12-13)  
+**Data konten:** `data.json` (snapshot plan: 39 gallery / 837 video, diperbarui 2026-12-13; lihat bagian 12 untuk data terkini)  
 **Status:** Rencana (draft) — acuan eksekusi filtering ke `KEYWORDS_FILTERED.md`
 
 ---
@@ -221,6 +221,19 @@ Validasi akhir: tiap keyword di `KEYWORDS_FILTERED.md` harus dapat dijelaskan me
 - **Trademark:** Hindari nama app lain (CapCut, Ibis Paint, Colab, Google, Roblox, Minecraft resmi) di Title & Short Description.
 - **Keyword stuffing:** Jangan memaksa terlalu banyak keyword di Title/Short Desc; gunakan secara alami di Long Description.
 - **Bahasa gaul:** `bucin`, `crush`, `bestie`, `green flag`, `red flag`, `effort` bagus di Long Description agar terasa "native" remaja Indonesia, tapi jangan berlebihan di Title.
+
+---
+
+## 12. Status data terkini & penyegaran (16 Des 2026)
+
+Snapshot plan ini (39 gallery / 837 video, diperbarui 2026-12-13) sudah usang terhadap `data.json` yang ada:
+
+- `data.json`: 169 gallery / 4.079 video — 29 gallery tema / 582 video plus 140 bucket `random-season-*` / 3.497 video.
+- `KEYWORDS_FILTERED.md`: 3.068 keep, 185 relegate, 1.636 drop; cakupan 28/29 gallery tema (`other-misc` tanpa aturan tema).
+- `random-season-*` tidak dipetakan karena bucket per season, bukan tema gallery.
+- Target 30/39 gallery dan 3.200–3.400 keep pada plan ini tidak dipakai lagi; acuan eksekusi memakai 29 gallery tema dan hasil nyata 3.068 keep.
+
+Untuk dokumentasi ASO custom listing, gunakan `PLAY_STORE_SEARCH_LISTINGS.md` dan snapshot `KEYWORDS_FILTERED.md` saat ini, bukan tabel 39 gallery di bagian 2.2.
 
 ---
 
