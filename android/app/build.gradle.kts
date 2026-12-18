@@ -34,8 +34,8 @@ android {
         applicationId = "com.henrisusanto.creativeislandhub"
         minSdk = 24
         targetSdk = 36
-        versionCode = 8
-        versionName = "1.6.0"
+        versionCode = 9
+        versionName = "1.6.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "CONTENT_URL", "\"$contentUrl\"")
@@ -100,6 +100,7 @@ dependencies {
     implementation(platform("androidx.compose:compose-bom:2025.02.00"))
 
     implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.fragment:fragment-ktx:1.8.6")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.activity:activity-compose:1.10.1")
